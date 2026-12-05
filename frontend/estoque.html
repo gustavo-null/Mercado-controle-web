@@ -5,33 +5,70 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Controle de estoque | Mercado&Controle</title>
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/estoque.css">
+    
 
 </head>
 <body>
 
-    <header>
-        <h1>Estoque</h1>
-        <p>Consulte e gerencie seu estoque</p>
-    </header>
+    <div class="layout-principal">
 
-    <nav>
-        <ul>
-            <li><a href="inicio.html">Início</a></li>
-            <li><a href="produtos.html">Produtos</a></li>
-            <li><a href="vendas.html">Vendas</a></li>
-            <li><a href="estoque.html">Estoque</a></li>
-            <li><a href="relatorios.html">Relatórios</a></li>
-        </ul>
-    </nav>
+        <nav>
+           <ul>
+                <li><a href="inicio.html">Início</a></li>
+                <li><a href="produtos.html">Produtos</a></li>
+                <li><a href="vendas.html">Vendas</a></li>
+                <li><a href="estoque.html">Estoque</a></li>
+                <li><a href="relatorios.html">Relatórios</a></li>
+            </ul>
+        </nav>
 
-    <main>
-        <input type="text" id="pesquisa-produto" placeholder="Pesquisar produto por nome ou código...">
+        <main>
 
-        <button>Todos</button>
-        <button>Em falta</button>
-        <button>Estoque baixo</button>
-        <button>Próximo do vencimento</button>
-    </main>
+            <header>
+                <h1>Estoque</h1>
+                <p>Consulte e gerencie seu estoque</p>
+            </header>
+
+            <input type="text" id="pesquisa-produto" placeholder="Pesquisar produto por nome ou código...">
+
+            <div class="filtros-estoque">
+
+                <button>Todos</button>
+                <button>Em falta</button>
+                <button>Estoque baixo</button>
+                <button>Próximo do vencimento</button>
+            </div>
+
+               <table>
+                <thead>
+
+                    <tr>
+                        <th>Nome do produto</th>
+                        <th>Código do produto</th>
+                        <th>Categoria</th>
+                        <th>Quantidade</th>
+                        <th>Status</th>
+                    </tr>
+
+                </thead>
+
+                <tbody>
+                    <tr>
+                        <td>Arroz 5kg</td>
+                        <td>001</td>
+                        <td>Alimentos</td>
+                        <td>20</td>
+                        <td>Normal</td>
+                    </tr>
+                </tbody>
+
+            </table>
+
+        </main>
+
+</div>
 
 </body>
 </html>

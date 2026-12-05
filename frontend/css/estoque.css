@@ -1,0 +1,65 @@
+body{
+    background-color: #237B9E;
+    color: #E5E7EB;
+}
+
+h1{
+    font-size: 30px;
+    font-family: 'segoe UI', sans-serif;
+    text-align: left;
+}
+
+p{
+    font-family: 'segoe UI', sans-serif;
+}
+
+nav{
+    background-color: #243653;
+    width: 220px;
+    min-height: 100vh;
+}
+
+nav ul{
+    list-style-type: none;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    align-items: flex-start;
+    margin: 0;
+    padding: 0;
+}
+
+a{
+    text-decoration: none;
+    color: #E5E7EB;  
+    padding: 8px; 
+}
+
+a:hover{
+    background-color: #243653;
+    color: #38BDF8;
+}
+
+.layout-principal{
+    display: flex;
+}
+
+main{
+    flex: 1;
+    padding: 30px;
+}
+
+header{
+    margin-bottom: 25px;
+}
+
+.filtros-estoque{
+    display: flex;
+    gap: 20px;
+}
+
+button{
+    background-color: #E5E7EB;
+    color: #0B263A;
+    border-radius: 8px;
+}
