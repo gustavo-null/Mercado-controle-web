@@ -23,10 +23,11 @@ body{
     margin-bottom:15px;
     background:#1e7499;
     border-radius:12px;
-    padding: 10px 15px;
+    padding: 15px 15px;
     width:400px;
     text-align: left;
-    font-size:24px;
+    font-size:18px;
+    border:none;
 }
 .imput-box input::placeholder{
     color:#ffff
@@ -37,7 +38,17 @@ body{
     background-color:#F58A2A;
     width:430px;
     border-radius:12px;
-    padding: 10px 15px;
+    padding: 12px 15px;
     font-size:24px;
     color:#ffff;
+    border:none;
+}
+.options{
+    margin-top:-11px;
+    margin-bottom:50px;
+    text-align:right;
+}
+.options a{
+    color:#ffff;
+    text-decoration:none;
 }
