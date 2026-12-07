@@ -1,26 +1,41 @@
-Mercado & Controle
+# MERCADO & CONTROLE
 
-Sistema web de gerenciamento de estoque e vendas para pequenos mercados.
-
-O Mercado & Controle é um projeto acadêmico desenvolvido como parte do curso de Engenharia de Software. Seu objetivo é facilitar o gerenciamento de produtos, estoque e vendas, oferecendo uma interface simples e organizada.
+### Sistema de gerenciamento de estoque e vendas para pequenos mercados
 
 ---
 
-Sobre o projeto
+## Sobre o projeto
 
-O sistema está sendo desenvolvido para auxiliar pequenos mercados no controle de suas operações, reunindo funcionalidades de gerenciamento em uma única aplicação web.
+O **Mercado & Controle** é um projeto acadêmico desenvolvido por estudantes do curso de Engenharia de Software — Turma 1.
 
-Tecnologias utilizadas
+O sistema tem como objetivo facilitar o gerenciamento de pequenos mercados, permitindo organizar produtos, controlar o estoque, registrar vendas e acompanhar movimentações.
 
-- HTML5 — estrutura das páginas.
-- CSS3 — estilização e responsividade.
-- JavaScript — interatividade e comunicação com a API.
-- Node.js — ambiente de execução do backend.
-- Express — desenvolvimento da API.
-- MySQL — banco de dados.
+## Tecnologias
 
-Estrutura do projeto
+| Tecnologia | Utilização |
+|---|---|
+| HTML5 | Estrutura das páginas |
+| CSS3 | Estilização e responsividade |
+| JavaScript | Interatividade e comunicação com a API |
+| Node.js | Ambiente de execução do backend |
+| Express | Desenvolvimento da API |
+| MySQL | Banco de dados |
 
+## Funcionalidades
+
+- Autenticação e gerenciamento de usuários.
+- Cadastro, consulta, edição e exclusão de produtos.
+- Controle de estoque.
+- Registro de entradas e saídas de produtos.
+- Gerenciamento de vendas.
+- Pesquisa e filtros de produtos.
+- Relatórios de movimentações e vendas.
+
+*As funcionalidades estão em desenvolvimento.*
+
+## Estrutura do projeto
+
+```text
 Mercado-controle-web/
 │
 ├── frontend/
@@ -39,38 +54,37 @@ Mercado-controle-web/
 ├── package-lock.json
 ├── .gitignore
 └── README.md
+```
 
-Funcionalidades planejadas
+## Como executar o projeto
 
-- Autenticação e gerenciamento de usuários.
-- Cadastro e gerenciamento de produtos.
-- Controle de estoque.
-- Registro de entradas e saídas.
-- Registro e gerenciamento de vendas.
-- Relatórios de movimentação e vendas.
-- Pesquisa e filtros de produtos.
+**1. Clone o repositório**
 
-Como executar
-
-1. Clone o repositório:
-
+```bash
 git clone https://github.com/Gustavo12567/Mercado-controle-web.git
+```
 
-2. Entre na pasta do projeto:
+**2. Acesse a pasta**
 
+```bash
 cd Mercado-controle-web
+```
 
-3. Instale as dependências:
+**3. Instale as dependências**
 
+```bash
 npm install
+```
 
-4. Inicie o servidor:
+**4. Inicie o servidor**
 
+```bash
 node backend/server.js
+```
 
-Equipe de desenvolvimento
+## Equipe de desenvolvimento
 
-Projeto desenvolvido por estudantes do curso de Engenharia de Software — Turma 1.
+Estudantes do curso de **Engenharia de Software — Turma 1**.
 
 - Gustavo
 - Letícia
@@ -78,12 +92,14 @@ Projeto desenvolvido por estudantes do curso de Engenharia de Software — Turma
 - Hana
 - Cristina
 
-Contexto acadêmico
+---
 
-Projeto desenvolvido com finalidade educacional, aplicando conhecimentos de desenvolvimento web, programação, banco de dados e engenharia de software.
+## Objetivo acadêmico
+
+Este projeto tem finalidade educacional e busca aplicar, na prática, conhecimentos de programação, desenvolvimento web, integração de sistemas e banco de dados.
 
 ---
 
-Mercado & Controle
+**MERCADO & CONTROLE**
 
-Organização e praticidade para pequenos mercados.
+*Organização e praticidade para pequenos mercados.*
