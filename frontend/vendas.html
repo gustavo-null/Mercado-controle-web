@@ -1,0 +1,215 @@
+// CONFIGURAÇÃO DA API (Altere para a URL/porta do servidor da sua equipe)
+const API_URL = 'http://localhost:3000';
+
+// ESTADO DA VENDA ATUAL
+let carrinho = [];
+let percentualDesconto = 5;
+let formaPagamentoSelecionada = 'Dinheiro';
+
+// ELEMENTOS DO DOM
+const listaItensEl = document.getElementById('lista-itens-venda');
+const inputBuscaEl = document.getElementById('input-busca');
+const resultadosBuscaEl = document.getElementById('resultados-busca');
+const subtotalEl = document.getElementById('valor-subtotal');
+const descontoPercEl = document.getElementById('percentual-desconto');
+const descontoValorEl = document.getElementById('valor-desconto');
+const totalEl = document.getElementById('valor-total');
+
+// FORMATAÇÃO DE MOEDA (R$)
+function formatarMoeda(valor) {
+  return valor.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+}
+
+// 1. BUSCAR PRODUTOS NA API (GET)
+inputBuscaEl.addEventListener('input', async (e) => {
+  const termo = e.target.value.trim();
+
+  if (termo.length < 2) {
+    resultadosBuscaEl.classList.add('hidden');
+    return;
+  }
+
+  try {
+    // Ajuste a rota conforme os endpoints do seu back-end (ex: /produtos?nome=...)
+    const resposta = await fetch(`${API_URL}/produtos?nome=${encodeURIComponent(termo)}`);
+    if (!resposta.ok) throw new Error('Erro ao buscar produtos');
+
+    const produtos = await resposta.json();
+    exibirResultadosBusca(produtos);
+  } catch (erro) {
+    console.error('Falha na requisição GET /produtos:', erro);
+  }
+});
+
+function exibirResultadosBusca(produtos) {
+  resultadosBuscaEl.innerHTML = '';
+
+  if (produtos.length === 0) {
+    resultadosBuscaEl.innerHTML = '<li>Nenhum produto encontrado</li>';
+  } else {
+    produtos.forEach((prod) => {
+      const li = document.createElement('li');
+      li.innerHTML = `
+        <span>${prod.nome}</span>
+        <strong>${formatarMoeda(Number(prod.preco))}</strong>
+      `;
+      li.addEventListener('click', () => {
+        adicionarAoCarrinho(prod);
+        inputBuscaEl.value = '';
+        resultadosBuscaEl.classList.add('hidden');
+      });
+      resultadosBuscaEl.appendChild(li);
+    });
+  }
+
+  resultadosBuscaEl.classList.remove('hidden');
+}
+
+// 2. GERENCIAR CARRINHO E CÁLCULOS
+function adicionarAoCarrinho(produto) {
+  const existente = carrinho.find((item) => item.id === produto.id);
+
+  if (existente) {
+    existente.quantidade += 1;
+  } else {
+    carrinho.push({
+      id: produto.id,
+      nome: produto.nome,
+      preco: Number(produto.preco),
+      quantidade: 1
+    });
+  }
+
+  renderizarVenda();
+}
+
+function alterarQuantidade(index, delta) {
+  const novaQtd = carrinho[index].quantidade + delta;
+  if (novaQtd >= 1) {
+    carrinho[index].quantidade = novaQtd;
+    renderizarVenda();
+  }
+}
+
+function removerItem(index) {
+  carrinho.splice(index, 1);
+  renderizarVenda();
+}
+
+function renderizarVenda() {
+  listaItensEl.innerHTML = '';
+  let subtotal = 0;
+
+  if (carrinho.length === 0) {
+    listaItensEl.innerHTML = '<p style="color: #b0c9d6; text-align: center; margin-top: 40px;">Busque um produto acima para iniciar a venda.</p>';
+  }
+
+  carrinho.forEach((item, index) => {
+    const subtotalItem = item.preco * item.quantidade;
+    subtotal += subtotalItem;
+
+    const row = document.createElement('div');
+    row.className = 'item-row';
+    row.innerHTML = `
+      <div class="product-col">
+        <span class="item-badge">${index + 1}</span>
+        <span class="product-name">${item.nome}</span>
+      </div>
+      <div class="qty-control">
+        <button type="button" onclick="alterarQuantidade(${index}, -1)">-</button>
+        <span>${item.quantidade}</span>
+        <button type="button" onclick="alterarQuantidade(${index}, 1)">+</button>
+      </div>
+      <div class="center">${formatarMoeda(item.preco)}</div>
+      <div class="subtotal-col">
+        <span>${formatarMoeda(subtotalItem)}</span>
+        <button type="button" class="delete-btn" onclick="removerItem(${index})" title="Remover">
+          <i class="fa-regular fa-trash-can"></i>
+        </button>
+      </div>
+    `;
+    listaItensEl.appendChild(row);
+  });
+
+  // Atualiza Resumo
+  const valorDesconto = subtotal * (percentualDesconto / 100);
+  const totalFinal = subtotal - valorDesconto;
+
+  subtotalEl.textContent = formatarMoeda(subtotal);
+  descontoPercEl.textContent = `${percentualDesconto}%`;
+  descontoValorEl.textContent = `- ${formatarMoeda(valorDesconto)}`;
+  totalEl.textContent = formatarMoeda(totalFinal);
+}
+
+// CONTROLES DE DESCONTO
+document.getElementById('btn-desc-menos').addEventListener('click', () => {
+  if (percentualDesconto > 0) {
+    percentualDesconto -= 1;
+    renderizarVenda();
+  }
+});
+
+document.getElementById('btn-desc-mais').addEventListener('click', () => {
+  if (percentualDesconto < 100) {
+    percentualDesconto += 1;
+    renderizarVenda();
+  }
+});
+
+// SELEÇÃO DE FORMA DE PAGAMENTO
+document.querySelectorAll('.payment-btn').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.payment-btn').forEach((b) => b.classList.remove('active'));
+    btn.classList.add('active');
+    formaPagamentoSelecionada = btn.dataset.metodo;
+  });
+});
+
+// 3. FINALIZAR VENDA E ENVIAR PARA A API (POST)
+document.getElementById('btn-finalizar').addEventListener('click', async () => {
+  if (carrinho.length === 0) {
+    alert('Adicione pelo menos um produto antes de finalizar a venda.');
+    return;
+  }
+
+  const subtotal = carrinho.reduce((acc, item) => acc + item.preco * item.quantidade, 0);
+  const valorDesconto = subtotal * (percentualDesconto / 100);
+  const totalFinal = subtotal - valorDesconto;
+
+  // Payload JSON enviado para o back-end (ajuste os nomes dos campos conforme sua tabela do Banco de Dados)
+  const dadosVenda = {
+    forma_pagamento: formaPagamentoSelecionada,
+    desconto_percentual: percentualDesconto,
+    valor_total: Number(totalFinal.toFixed(2)),
+    itens: carrinho.map((item) => ({
+      produto_id: item.id,
+      quantidade: item.quantidade,
+      preco_unitario: item.preco
+    }))
+  };
+
+  try {
+    const resposta = await fetch(`${API_URL}/vendas`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify(dadosVenda)
+    });
+
+    if (!resposta.ok) {
+      const erroServidor = await resposta.json();
+      throw new Error(erroServidor.mensagem || 'Erro ao registrar venda.');
+    }
+
+    alert('Venda finalizada com sucesso!');
+    carrinho = [];
+    renderizarVenda();
+  } catch (erro) {
+    console.error('Erro no POST /vendas:', erro);
+    alert(`Não foi possível finalizar a venda: ${erro.message}`);
+  }
+});
+
+// Inicializa a tela vazia aguardando busca na API
+renderizarVenda();
