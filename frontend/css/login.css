@@ -28,9 +28,13 @@ body{
     text-align: left;
     font-size:18px;
     border:none;
+    color:#ffff;
 }
 .imput-box input::placeholder{
     color:#ffff
+}
+.imput-box input:focus{
+    outline:3px solid #3689ee;
 }
 .btn{
     display:block;
@@ -42,6 +46,9 @@ body{
     font-size:24px;
     color:#ffff;
     border:none;
+}
+.btn:focus{
+    outline:3px solid #f5a72a;
 }
 .options{
     margin-top:-11px;
