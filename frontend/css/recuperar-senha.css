@@ -7,7 +7,20 @@ body{
 .btn-voltar{
     position:fixed;
     top:11px;
-    left:10px;  
+    left:10px;
+    display:flex;
+    align-items:center;
+    gap:19px;
+    padding:17px 35px;
+    border-radius:50px;
+    background-color:#1e7499;
+    color:#fff;
+    font-size:16px;
+    border:none;
+    margin-bottom:3px;
+}
+.btn-voltar:focus{
+    outline:3px solid #3689ee;
 }
 .conteiner{
     height:80vh;
@@ -22,6 +35,13 @@ body{
     width:100%;
 }
 .carta img{
-    height:150px;
-    width:160px;
+    height:200px;
+    width:auto;
+}
+.mensagem{
+    width:350px;
+    padding: 45px 72px;
+    background-color:#F58A2A;
+    color:#fff;
+    border-radius:30px;
 }
