@@ -31,7 +31,7 @@ roteador.post('/produtos', async (req, res) =>{
         return;
     }
 
-    else if(typeof req.body.quantidade !== "number" || req.body.quantidade <= 0 || isNaN(req.body.quantidade)){
+    else if(typeof req.body.quantidade !== "number" || req.body.quantidade < 0 || isNaN(req.body.quantidade)){
         res.status(400).send("Quantidade invalida! ");
         return;
     }

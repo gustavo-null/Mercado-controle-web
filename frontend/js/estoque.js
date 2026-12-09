@@ -84,7 +84,13 @@ document.getElementById('filtro-vencimento').addEventListener('click', function(
 function exibirProdutos(lista){
 
     const tabela = document.getElementById('tabela-estoque');
+    const hoje = new Date();
+    const limite = new Date();
+
+    limite.setDate(hoje.getDate() + 30);
+
     lista.forEach((produto) => {
+        const validade = new Date(produto.validade);
 
         const linha = document.createElement('tr');
         const celulaNome = document.createElement('td');
@@ -104,18 +110,31 @@ function exibirProdutos(lista){
         linha.appendChild(celulaQuantidade);
 
         const celulaStatus = document.createElement('td');
+
         if(produto.quantidade === 0){
             celulaStatus.textContent = 'Em falta';
-            
+            celulaStatus.classList.add('falta');
+        }
+
+        else if(validade < hoje){
+            celulaStatus.textContent = 'Produto vencido';
+            celulaStatus.classList.add('vencido');
+        }
+
+        else if(validade <= limite){
+            celulaStatus.textContent = 'Próximo do vencimento';
+            celulaStatus.classList.add('vencimento');
         }
 
         else if(produto.quantidade <= produto.estoque_minimo){
             celulaStatus.textContent = 'Estoque baixo';
-        
+            celulaStatus.classList.add('baixo');
+
         }
 
         else{
             celulaStatus.textContent = 'Normal';
+            celulaStatus.classList.add('normal');
             
         }
         
