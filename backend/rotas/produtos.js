@@ -12,6 +12,7 @@ roteador.get('/produtos', async (req, res) => {
     }
 
     catch(error){
+        console.error(error);
         res.status(500).send("Error na conexao! ");
         return;
     }
@@ -79,6 +80,7 @@ roteador.post('/produtos', async (req, res) =>{
         }
 
         catch(error){
+            console.error(error);
             res.status(500).send("Error no servidor! ")
             return;
 
@@ -121,6 +123,7 @@ roteador.put('/produtos/:id', async (req, res) =>{
         }
 
     } catch (error) {
+        console.error(error);
         res.status(500).send("Error na consulta! ");
         return;
         
@@ -154,6 +157,7 @@ roteador.delete('/produtos/:id', async (req, res) =>{
     }
 
     catch(error){
+        console.error(error);
         res.status(500).send("Error na consulta! ");
         return;
     }

@@ -1,9 +1,10 @@
 const express = require('express');
 const cors = require('cors');
+
 const conexaoBanco = require('./database/conexao');
 const rotasProdutos = require('./rotas/produtos');
 const rotasEstoque = require('./rotas/estoque');
-
+const rotasUsuarios = require('./rotas/usuarios');
 
 async function iniciarBanco() {
 
@@ -16,6 +17,7 @@ async function iniciarBanco() {
     }
 
     catch(error){
+        console.error(error);
         console.log("Erro ao conectar banco de dados! ");
         return;
     }
@@ -29,6 +31,7 @@ app.use(express.json());
 app.use(cors());
 app.use(rotasProdutos);
 app.use(rotasEstoque);
+app.use(rotasUsuarios);
 
 
 iniciarBanco();

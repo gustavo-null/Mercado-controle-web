@@ -12,6 +12,7 @@ roteador.get('/estoque', async (req, res) =>{
         res.json(resultado);
         
     } catch (error) {
+        console.error(error);
         res.status(500).send("Error na requisição! ");
         return;
     }
