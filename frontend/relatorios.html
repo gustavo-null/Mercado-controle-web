@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Relatórios | Mercado & Controle</title>
+
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/relatorios.css">
+</head>
+
+<body>
+
+    <div class="layout-principal">
+
+        <!-- Menu lateral -->
+        <aside class="menu-lateral">
+
+            <div class="logo">
+                <h2>Mercado <span>& Controle</span></h2>
+                <p>Gestão inteligente</p>
+            </div>
+
+            <nav class="menu">
+                <a href="index.html"><span>⌂</span> Início</a>
+                <a href="produtos.html"><span>⬡</span> Produtos</a>
+                <a href="vendas.html"><span>☑</span> Vendas</a>
+                <a href="estoque.html"><span>⚒</span> Estoque</a>
+                <a href="relatorios.html" class="ativo"><span>↗</span> Relatórios</a>
+            </nav>
+                      
+        </aside>
+
+
+        <!-- Conteúdo principal -->
+        <main class="conteudo">
+
+            <header class="cabecalho">
+                <div class="icone-titulo">↗</div>
+
+                <div>
+                    <h1>Relatórios</h1>
+                    <p>Gere e visualize os relatórios do seu mercado</p>
+                </div>
+
+                <div class="usuario">◉</div>
+            </header>
+
+
+            <section class="area-relatorios">
+
+                <!-- Formulário de consulta -->
+                <div class="painel-filtros">
+
+                    <div class="titulo-painel">
+                        <h2>Selecione o período e o tipo de relatório que deseja gerar</h2>
+                    </div>
+
+                    <div class="conteudo-filtros">
+
+                        <div class="titulo-campo">
+                            <span>Período</span>
+                            <div class="linha"></div>
+                        </div>
+
+                        <div class="campos-data">
+
+                            <div class="campo-data">
+                                <input type="date" id="data-inicial">
+                            </div>
+
+                            <span class="ate">até</span>
+
+                            <div class="campo-data">
+                                <input type="date" id="data-final">
+                            </div>
+
+                        </div>
+
+
+                        <div class="titulo-campo tipos-titulo">
+                            <span>Tipos de relatórios</span>
+                            <div class="linha"></div>
+                        </div>
+
+                        <div class="opcoes-relatorio">
+
+                            <label>
+                                <input type="checkbox" name="relatorio" value="vendas">
+                                <span>Vendas</span>
+                            </label>
+
+                            <label>
+                                <input type="checkbox" name="relatorio" value="estoque">
+                                <span>Estoque</span>
+                            </label>
+
+                            <label>
+                                <input type="checkbox" name="relatorio" value="produtos">
+                                <span>Produtos</span>
+                            </label>
+
+                            <label>
+                                <input type="checkbox" name="relatorio" value="movimentacoes">
+                                <span>Entradas/saídas</span>
+                            </label>
+
+                        </div>
+
+
+                        <div class="botao-gerar">
+                            <button type="button">Gerar Relatório</button>
+                        </div>
+
+                    </div>
+                </div>
+
+
+                <!-- Informações dos relatórios -->
+                <div class="lista-relatorios">
+
+                    <article class="item-relatorio">
+                        <div class="icone-relatorio">☑</div>
+
+                        <div>
+                            <h3>Relatório de Vendas</h3>
+                            <p>
+                                Apresenta informações sobre as vendas realizadas,
+                                produtos vendidos, valores e o total arrecadado.
+                            </p>
+                        </div>
+                    </article>
+
+
+                    <article class="item-relatorio">
+                        <div class="icone-relatorio">⬡</div>
+
+                        <div>
+                            <h3>Relatório de produtos</h3>
+                            <p>
+                                Mostra todos os produtos cadastrados, com algumas
+                                informações como nome, código, categoria, preço e
+                                quantidade disponível.
+                            </p>
+                        </div>
+                    </article>
+
+
+                    <article class="item-relatorio">
+                        <div class="icone-relatorio">⚒</div>
+
+                        <div>
+                            <h3>Relatório de estoque</h3>
+                            <p>
+                                Apresenta a situação atual do estoque, mostrando as
+                                quantidades disponíveis e identificando produtos
+                                com estoque baixo ou zerado.
+                            </p>
+                        </div>
+                    </article>
+
+
+                    <article class="item-relatorio">
+                        <div class="icone-relatorio">⇄</div>
+
+                        <div>
+                            <h3>Relatório de entradas/saídas</h3>
+                            <p>
+                                Apresenta o histórico de movimentações do estoque.
+                            </p>
+                        </div>
+                    </article>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+</body>
+</html>
