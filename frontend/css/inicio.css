@@ -4,3 +4,26 @@ body{
     background-color:#0e2438;
     height:100vh;
 }
+.cabeçalho{
+    background-color:#237c9f;
+    width:100%;
+    height:118px;
+}
+.btn-proximo{
+    top:20px;
+    right:20px;
+    height:95px;
+    width:95px;
+    position:absolute;
+    background-color:#237c9f;
+    border:none;
+    color:#fff;
+}
+.menu{
+    display:flex;
+    flex-direction:column;
+    align-items:stretch;
+    width: 170px;
+    gap: 0;
+    
+}
