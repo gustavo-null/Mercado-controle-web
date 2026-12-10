@@ -331,13 +331,43 @@ body {
     border: none;
     color: #d4e0e8;
     margin-left: 40px;
-    width: 58%;
+    width: 65%;
     margin-left: auto;
     margin-right: auto;
     margin: 0 auto 30px;
     border-radius: 20px;
     overflow: hidden;
+    
+}
 
+.tabela-relatorio th:nth-child(1),
+.tabela-relatorio td:nth-child(1) {
+    width: 25%;
+}
+
+.tabela-relatorio th:nth-child(2),
+.tabela-relatorio td:nth-child(2) {
+    width: 10%;
+}
+
+.tabela-relatorio th:nth-child(3),
+.tabela-relatorio td:nth-child(3) {
+    width: 18%;
+}
+
+.tabela-relatorio th:nth-child(4),
+.tabela-relatorio td:nth-child(4) {
+    width: 12%;
+}
+
+.tabela-relatorio th:nth-child(5),
+.tabela-relatorio td:nth-child(5) {
+    width: 12%;
+}
+
+.tabela-relatorio th:nth-child(6),
+.tabela-relatorio td:nth-child(6) {
+    width: 15%;
 }
 
 .resultado-relatorio h2 {
