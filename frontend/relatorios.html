@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Relatórios | Mercado & Controle</title>
+    <title>Relatórios | Mercado&Controle</title>
 
     <link rel="stylesheet" href="css/global.css">
     <link rel="stylesheet" href="css/relatorios.css">
@@ -22,7 +22,7 @@
             </div>
 
             <nav class="menu">
-                <a href="index.html"><span>⌂</span> Início</a>
+                <a href="inicio.html"><span>⌂</span> Início</a>
                 <a href="produtos.html"><span>⬡</span> Produtos</a>
                 <a href="vendas.html"><span>☑</span> Vendas</a>
                 <a href="estoque.html"><span>⚒</span> Estoque</a>
@@ -86,22 +86,22 @@
                         <div class="opcoes-relatorio">
 
                             <label>
-                                <input type="checkbox" name="relatorio" value="vendas">
+                                <input type="radio" name="relatorio" value="vendas">
                                 <span>Vendas</span>
                             </label>
 
                             <label>
-                                <input type="checkbox" name="relatorio" value="estoque">
+                                <input type="radio" name="relatorio" value="estoque">
                                 <span>Estoque</span>
                             </label>
 
                             <label>
-                                <input type="checkbox" name="relatorio" value="produtos">
+                                <input type="radio" name="relatorio" value="produtos">
                                 <span>Produtos</span>
                             </label>
 
                             <label>
-                                <input type="checkbox" name="relatorio" value="movimentacoes">
+                                <input type="radio" name="relatorio" value="movimentacoes">
                                 <span>Entradas/saídas</span>
                             </label>
 
@@ -109,7 +109,7 @@
 
 
                         <div class="botao-gerar">
-                            <button type="button">Gerar Relatório</button>
+                            <button type="button" id="botao-gerar">Gerar Relatório</button>
                         </div>
 
                     </div>
@@ -175,9 +175,21 @@
 
             </section>
 
+            <section class="resultado-relatorio">
+
+                
+                <div id="area-resultados">
+
+
+                </div>
+                
+            </section>
+
         </main>
 
     </div>
+
+    <script src="js/relatorios.js"></script>
 
 </body>
 </html>
