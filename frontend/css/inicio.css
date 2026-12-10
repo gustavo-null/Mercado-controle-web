@@ -23,7 +23,20 @@ body{
     display:flex;
     flex-direction:column;
     align-items:stretch;
-    width: 170px;
-    gap: 0;
-    
+    width: 220px;
+    gap: 0px;
+    background-color:#237c9f;
+    height:614px;
+}
+.btn-menu{
+    background-color:transparent;
+    border:none;
+    color:#fff;
+    margin-top:37px;
+    font-family:inherit;
+    font-size: 15px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding-left: 20px;
 }
