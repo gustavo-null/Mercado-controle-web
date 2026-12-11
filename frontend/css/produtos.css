@@ -5,6 +5,7 @@ body {
     color: white;
 }
 .conteudo {
+    margin-left: 185px;
     padding: 30px;
 }
 
@@ -17,4 +18,15 @@ body {
     color: #A9BBC8;
     font-size: 14px;
     margin-top: 0;
+}
+
+.sidebar {
+    width: 185px;
+    height: 100vh;
+    background-color: #237F9C;
+    position: fixed;
+    top: 0;
+    left: 0;
+    padding: 20px;
+    box-sizing: border-box;
 }
