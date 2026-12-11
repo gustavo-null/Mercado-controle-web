@@ -97,3 +97,35 @@ body{
 .icone img {
     width: 95px;
 }
+.cartao{
+    display:flex;
+    gap:70px;
+}
+.icone-relatorios img{
+    width:95px;
+    margin-top:-10px;
+}
+.relatorio-conteudo{
+    display:flex;
+    align-items:center;
+    gap:15px;
+    margin-top:-30px;
+}
+.card-relatorios{
+    text-decoration:none;
+}
+.icone-vendas img{
+    width:95px;
+}
+.vendas-conteudo{
+    display:flex;
+    align-items:center;
+    gap:15px;
+    margin-top:-30px;
+}
+.valor-vendas h2{
+    margin-bottom:2px;
+}
+.valor-vendas p{
+    margin-top:0;
+}
