@@ -3,7 +3,7 @@
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title> Tela de Cadastro</title>
+        <title>Cadastro de usuario | Mercado&Controle</title>
         <link rel="stylesheet" href="css/cadastro-usuario.css">
         <link rel="stylesheet" href="css/global.css">
     </head>
@@ -15,24 +15,28 @@
                 <h2>Vamos realizar seu cadastro:</h2>
                 </div>
 
-                <form action="">
+                <form action="" id="form-cadastro">
                     <div class="imput-box">
-                        <input type="text" placeholder="Nome completo:">
+                        <input type="text" id="nome" placeholder="Nome completo:">
                     </div>
 
                     <div class="imput-box">
-                        <input type="text" placeholder="E-mail:">
+                        <input type="text" id="login" placeholder="E-mail:">
                     </div>
 
                      <div class="imput-box">
-                        <input type="password" placeholder="Senha:">
+                        <input type="password" id="senha" placeholder="Senha:">
                     </div>
-                    <button class="btn"> ENTRAR </button>
+                    <button class="btn"> CADASTRAR </button>
+
+                    <p id="mensagem"></p>
 
                 </form>
 
             </div>
         </div>
+        
+        <script src="js/cadastro.js"></script>
 
     </body>
 </html>

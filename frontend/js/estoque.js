@@ -26,10 +26,71 @@ document.getElementById('botao-pesquisar').addEventListener('click', function(){
 
 });
 
+document.getElementById('filtro-todos').addEventListener('click', function(){
+
+    const tabela = document.getElementById('tabela-estoque');
+    tabela.innerHTML = '';
+    exibirProdutos(listaProdutos);
+
+});
+
+document.getElementById('filtro-falta').addEventListener('click', function(){
+
+    const produtosFalta = listaProdutos.filter((produto) =>{
+
+        return produto.quantidade === 0;
+
+    });
+
+    const tabela = document.getElementById('tabela-estoque');
+    tabela.innerHTML = '';
+    exibirProdutos(produtosFalta);
+
+});
+
+document.getElementById('filtro-baixo').addEventListener('click', function(){
+    
+    const produtosBaixo = listaProdutos.filter((produto) =>{
+
+        return produto.quantidade > 0 && produto.quantidade <= produto.estoque_minimo;
+    });
+
+    const tabela = document.getElementById('tabela-estoque');
+    tabela.innerHTML = '';
+    exibirProdutos(produtosBaixo);
+
+});
+
+document.getElementById('filtro-vencimento').addEventListener('click', function(){
+
+    const hoje = new Date();
+    const limite = new Date();
+    limite.setDate(hoje.getDate() + 30);
+
+    const produtosVencimento = listaProdutos.filter((produto) =>{
+
+        const validade = new Date(produto.validade);
+        return validade <= limite;
+
+    });
+
+    const tabela = document.getElementById('tabela-estoque');
+    tabela.innerHTML = '';
+    exibirProdutos(produtosVencimento);
+
+    
+});
+
 function exibirProdutos(lista){
 
     const tabela = document.getElementById('tabela-estoque');
+    const hoje = new Date();
+    const limite = new Date();
+
+    limite.setDate(hoje.getDate() + 30);
+
     lista.forEach((produto) => {
+        const validade = new Date(produto.validade);
 
         const linha = document.createElement('tr');
         const celulaNome = document.createElement('td');
@@ -49,18 +110,31 @@ function exibirProdutos(lista){
         linha.appendChild(celulaQuantidade);
 
         const celulaStatus = document.createElement('td');
+
         if(produto.quantidade === 0){
             celulaStatus.textContent = 'Em falta';
-            
+            celulaStatus.classList.add('falta');
+        }
+
+        else if(validade < hoje){
+            celulaStatus.textContent = 'Produto vencido';
+            celulaStatus.classList.add('vencido');
+        }
+
+        else if(validade <= limite){
+            celulaStatus.textContent = 'Próximo do vencimento';
+            celulaStatus.classList.add('vencimento');
         }
 
         else if(produto.quantidade <= produto.estoque_minimo){
             celulaStatus.textContent = 'Estoque baixo';
-        
+            celulaStatus.classList.add('baixo');
+
         }
 
         else{
             celulaStatus.textContent = 'Normal';
+            celulaStatus.classList.add('normal');
             
         }
         
