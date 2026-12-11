@@ -1,1 +1,172 @@
-teste
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vendas | Mercado&Controle</title>
+  
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="css/vendas.css">
+</head>
+<body>
+
+  <div id="layout-principal">
+    
+    <aside id="sidebar">
+      <div id="sidebar-topo">
+        <button id="btn-voltar" type="button" title="Voltar">
+          <i data-lucide="arrow-left"></i>
+        </button>
+      </div>
+
+      <nav id="menu-navegacao">
+        <a href="inicio.html" class="menu-item">
+          <i data-lucide="home"></i>
+          <span>Início</span>
+        </a>
+        <a href="produtos.html" class="menu-item">
+          <i data-lucide="package"></i>
+          <span>Produtos</span>
+        </a>
+        <a href="vendas.html" class="menu-item ativo">
+          <i data-lucide="check-square"></i>
+          <span>Vendas</span>
+        </a>
+        <a href="estoque.html" class="menu-item">
+          <i data-lucide="layers"></i>
+          <span>Estoque</span>
+        </a>
+        <a href="relatorios.html" class="menu-item">
+          <i data-lucide="trending-up"></i>
+          <span>Relatórios</span>
+        </a>
+      </nav>
+
+      <div id="usuario-info">
+        <div id="usuario-icone">
+          <i data-lucide="user"></i>
+        </div>
+        <div id="usuario-detalhes">
+          <strong id="usuario-nome">--</strong>
+          <span id="usuario-cargo">--</span>
+        </div>
+      </div>
+    </aside>
+
+
+    
+    <main id="conteudo-principal">
+      
+      <header id="topo-vendas">
+        <div id="titulo-pagina">
+          <i data-lucide="shopping-cart" id="icone-carrinho"></i>
+          <div>
+            <h1>Vendas</h1>
+            <p>Registre os produtos e finalize a venda</p>
+          </div>
+        </div>
+
+        <div id="busca-container">
+          <input type="text" id="input-busca-produto" placeholder="Buscar produto...">
+          <button id="btn-buscar-produto" type="button">
+            <i data-lucide="search"></i>
+          </button>
+        </div>
+
+        <div id="acoes-usuario-topo">
+          <button id="btn-perfil" type="button" title="Perfil">
+            <i data-lucide="user"></i>
+          </button>
+          <button id="btn-sair" type="button" title="Sair">
+            <i data-lucide="arrow-right"></i>
+          </button>
+        </div>
+      </header>
+
+      <div id="area-operacao">
+        
+        <section id="painel-itens">
+          <div id="cabecalho-tabela">
+            <span>Produto</span>
+            <span>Quantidade</span>
+            <span>Preço unit.</span>
+            <span>Subtotal</span>
+            <span></span>
+          </div>
+
+         
+          <div id="lista-itens-venda">
+            
+           
+
+          </div>
+        </section>
+
+        
+        <aside id="painel-resumo">
+          
+          <div id="card-resumo">
+            <h2>Resumo da venda</h2>
+            
+            <div class="linha-resumo">
+              <span>Subtotal</span>
+              <span id="valor-subtotal">R$ 0,00</span>
+            </div>
+
+            <div class="linha-resumo">
+              <span>Desconto</span>
+              <div id="controle-desconto">
+                <button type="button" id="btn-desconto-menos">-</button>
+                <span id="percentual-desconto">0%</span>
+                <button type="button" id="btn-desconto-mais">+</button>
+                <span id="valor-desconto">- R$ 0,00</span>
+              </div>
+            </div>
+
+            <hr class="divisor-resumo">
+
+            <div id="linha-total">
+              <span>Total</span>
+              <strong id="valor-total">R$ 0,00</strong>
+            </div>
+          </div>
+
+          <div id="card-pagamento">
+            <h2>Formas de pagamento</h2>
+
+            <div id="opcoes-pagamento">
+              <label class="opcao-pagamento">
+                <input type="radio" name="forma_pagamento" value="dinheiro">
+                <i data-lucide="dollar-sign"></i>
+                <span>Dinheiro</span>
+              </label>
+
+              <label class="opcao-pagamento">
+                <input type="radio" name="forma_pagamento" value="cartao">
+                <i data-lucide="credit-card"></i>
+                <span>Cartão</span>
+              </label>
+
+              <label class="opcao-pagamento">
+                <input type="radio" name="forma_pagamento" value="pix">
+                <i data-lucide="qr-code"></i>
+                <span>Pix</span>
+              </label>
+            </div>
+
+            <button type="button" id="btn-finalizar-venda">Finalizar venda</button>
+          </div>
+
+        </aside>
+
+      </div>
+    </main>
+
+  </div>
+
+  <script>
+
+    lucide.createIcons();
+  </script>
+</body>
+</html>
