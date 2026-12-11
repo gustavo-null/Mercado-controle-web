@@ -20,8 +20,8 @@ body{
     margin-bottom:3px;
     cursor: pointer;
 }
-.btn-voltar:focus{
-    outline:3px solid #3689ee;
+.btn-voltar:hover{
+    background-color:#1c5a94;
 }
 .conteiner{
     height:80vh;
@@ -79,6 +79,6 @@ body{
     border:none;
     cursor: pointer;
 }
-.btn:focus{
-    outline:3px solid #f5a72a;
+.btn:hover{
+    background-color:#db7114;
 }
