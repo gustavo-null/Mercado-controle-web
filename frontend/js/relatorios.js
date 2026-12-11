@@ -133,6 +133,25 @@ async function RelatorioVendas() {
     const resposta = await fetch('http://127.0.0.1:3000/vendas');
     const vendas = await resposta.json();
 
+    const dataInicial = document.getElementById('data-inicial').value;
+    const dataFinal = document.getElementById('data-final').value;
+    
+    if(dataInicial && dataFinal && dataInicial > dataFinal){
+        alert('A data inicial não pode ser maior que a data final!')
+        return;
+    }
+
+    const vendasFiltradas = vendas.filter(venda => {
+        const dataVenda = new Date(venda.data_venda).toLocaleDateString('sv-SE');
+
+        return (!dataInicial || dataVenda >= dataInicial) && (!dataFinal || dataVenda <= dataFinal);
+    });
+
+    if(vendasFiltradas.length === 0){
+        document.getElementById('area-resultados').innerHTML = 'Nenhum resultado encontrado';
+        return;
+    }
+
     let linha = "";
 
     linha = `
@@ -150,7 +169,7 @@ async function RelatorioVendas() {
         <tbody>
     `;
     
-    vendas.forEach(venda =>{
+    vendasFiltradas.forEach(venda =>{
         const dataFormatada = new Date(venda.data_venda).toLocaleDateString('pt-BR');
 
         linha += `
@@ -180,6 +199,25 @@ async function RelatorioMovimentacoes() {
     const resposta = await fetch('http://127.0.0.1:3000/movimentacoes');
     const movimentacoes = await resposta.json();
 
+    const dataInicial = document.getElementById('data-inicial').value;
+    const dataFinal = document.getElementById('data-final').value;
+
+    if(dataInicial && dataFinal && dataInicial > dataFinal){
+        alert('A data inicial não pode ser maior que a data final! ');
+        return;
+    }
+
+    const movimentacoesFiltradas = movimentacoes.filter(movimentacao => {
+        const dataMovimentacao = new Date(movimentacao.data_movimentacao).toLocaleDateString('sv-SE');
+
+        return (!dataInicial || dataMovimentacao >= dataInicial) && (!dataFinal || dataMovimentacao <= dataFinal);
+    });
+
+    if(movimentacoesFiltradas.length === 0){
+        document.getElementById('area-resultados').innerHTML = 'Nenhum resultado encontrado';
+        return;
+    }
+
     let linha = "";
 
     linha = `
@@ -197,7 +235,7 @@ async function RelatorioMovimentacoes() {
         <tbody>
     `;
     
-    movimentacoes.forEach(movimentacao =>{
+    movimentacoesFiltradas.forEach(movimentacao =>{
         const dataFormatada = new Date(movimentacao.data_movimentacao).toLocaleDateString('pt-BR');
 
         linha += `

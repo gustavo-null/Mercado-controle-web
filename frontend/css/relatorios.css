@@ -387,3 +387,8 @@ body {
     text-align: center;
     vertical-align: middle;
 }
+
+#area-resultados{
+    text-align: center;
+    font-weight: 600;
+}
