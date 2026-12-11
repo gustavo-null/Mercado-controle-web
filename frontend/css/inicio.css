@@ -53,3 +53,22 @@ body{
     background-color:#243653;
     color:#38BDF8;
 }
+.conteudo{
+    position:absolute;
+    top:130px;
+    left:240px;
+}
+.Bem-vindo {
+    display:flex;
+    align-items:center;
+    gap: 10px;
+    color:#fff;
+}
+.texto-bem-vindo h2 {
+    margin:0;
+    color:#F58A2A;
+}
+.texto-bem-vindo p {
+    margin:0;
+    color: #fff;
+}
