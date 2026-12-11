@@ -5,6 +5,7 @@ const conexaoBanco = require('./database/conexao');
 const rotasProdutos = require('./rotas/produtos');
 const rotasEstoque = require('./rotas/estoque');
 const rotasUsuarios = require('./rotas/usuarios');
+const rotasVendas = require('./rotas/vendas');
 
 async function iniciarBanco() {
 
@@ -31,5 +32,6 @@ app.use(cors());
 app.use(rotasProdutos);
 app.use(rotasEstoque);
 app.use(rotasUsuarios);
+app.use(rotasVendas);
 
 iniciarBanco();
