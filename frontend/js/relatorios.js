@@ -63,6 +63,11 @@ document.getElementById('botao-gerar').addEventListener('click', async function(
 
         await RelatorioVendas();
     }
+
+    if(tipoSelecionado.value === 'movimentacoes'){
+
+        await RelatorioMovimentacoes();
+    }
     
 });
 
@@ -168,4 +173,50 @@ async function RelatorioVendas() {
 
         document.getElementById('area-resultados').innerHTML = linha;
 
+}
+
+async function RelatorioMovimentacoes() {
+
+    const resposta = await fetch('http://127.0.0.1:3000/movimentacoes');
+    const movimentacoes = await resposta.json();
+
+    let linha = "";
+
+    linha = `
+    <h2>Resultado do relatório</h2>
+    <table class="tabela-relatorio">
+        <thead>
+            <tr>
+                <th>Produto</th>
+                <th>Funcionário</th>
+                <th>Tipo</th>
+                <th>Quantidade</th>
+                <th>Data</th>
+            </tr>
+        </thead>
+        <tbody>
+    `;
+    
+    movimentacoes.forEach(movimentacao =>{
+        const dataFormatada = new Date(movimentacao.data_movimentacao).toLocaleDateString('pt-BR');
+
+        linha += `
+        <tr>
+
+            <td>${movimentacao.produto}</td>
+            <td>${movimentacao.funcionario}</td>
+            <td>${movimentacao.tipo}</td>
+            <td>${movimentacao.quantidade}</td>
+            <td>${dataFormatada}</td>
+
+        </tr>
+        `
+    });
+
+        linha += `
+            </tbody>
+        </table>   
+        `
+
+        document.getElementById('area-resultados').innerHTML = linha;
 }
