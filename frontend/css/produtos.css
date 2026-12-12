@@ -63,6 +63,7 @@ th {
     padding: 15px;
     text-align: left;
     font-size: 14px;
+    text-align: center;
 }
 
 tbody {
@@ -73,4 +74,15 @@ tbody {
 td {
     padding: 15px;
     border-bottom: 1px solid #C5D9E5;
+    text-align: center;
+    font-size: 14px;
+}
+
+table {
+    border-radius: 25px;
+    overflow: hidden;
+}
+
+tbody tr {
+    height: 50px;
 }
