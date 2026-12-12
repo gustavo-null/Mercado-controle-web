@@ -532,3 +532,46 @@ body {
   font-size: 14px;
   color: #b8d4e7;
 }
+
+#modal-pix {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.7);
+    justify-content: center;
+    align-items: center;
+    z-index: 999;
+}
+
+.conteudo-pix {
+    background-color: #12344b;
+    padding: 30px;
+    border-radius: 20px;
+    text-align: center;
+    color: #E5E7EB;
+}
+
+.conteudo-pix h2 {
+    margin-top: 0;
+    margin-bottom: 20px;
+}
+
+.conteudo-pix img {
+    width: 220px;
+    border-radius: 10px;
+}
+
+#btn-fechar-pix {
+    background-color: #f58b2b;
+    color: white;
+    border: none;
+    padding: 10px 30px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 15px;
+    margin-top: 15px;
+}
+
+#btn-fechar-pix:hover {
+    background-color: #e87919;
+}

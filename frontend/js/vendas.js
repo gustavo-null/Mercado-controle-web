@@ -145,6 +145,42 @@ btnDescontoMenos.addEventListener('click', function(){
 
 });
 
+const btnFinalizarVenda = document.getElementById('btn-finalizar-venda');
+const modalPix = document.getElementById('modal-pix');
+const btnFecharPix = document.getElementById('btn-fechar-pix');
+
+btnFinalizarVenda.addEventListener('click', function(){
+
+    if(carrinho.length === 0){
+        MostrarToast('Adicione produtos antes de finalizar a venda!');
+        return;
+    }
+
+    const formaPagamento = document.querySelector('input[name="forma_pagamento"]:checked');
+
+    if(formaPagamento === null){
+        MostrarToast('Selecione uma forma de pagamento! ');
+        return;
+    }
+
+    if(formaPagamento.value === 'pix'){
+        modalPix.style.display = 'flex';
+        return;
+    }
+
+    MostrarToast('Venda simulada com sucesso!');
+    carrinho.length = 0;
+    formaPagamento.checked = false;
+    RenderizarCarrinho();
+
+});
+
+btnFecharPix.addEventListener('click', function(){
+
+    modalPix.style.display = 'none';
+
+});
+
 function RenderizarCarrinho(){
 
     if(carrinho.length === 0){
