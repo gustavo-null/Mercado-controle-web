@@ -1,4 +1,5 @@
 const carrinho = [];
+let desconto = 0;
 
 async function BuscarProdutos(selecionarAutomaticamente = false, listarTodos = false) {
 
@@ -118,7 +119,39 @@ document.addEventListener('click', function(event){
 
 });
 
+const btnDescontoMais = document.getElementById('btn-desconto-mais');
+const btnDescontoMenos = document.getElementById('btn-desconto-menos');
+
+btnDescontoMais.addEventListener('click', function(){
+
+    if(carrinho.length === 0){
+        MostrarToast('Adicione um produto antes de aplicar o desconto! ');
+        return;
+    }
+
+    if(desconto < 100){
+        desconto++
+        CalcularTotal();
+    }
+
+});
+
+btnDescontoMenos.addEventListener('click', function(){
+
+    if(desconto > 0){
+        desconto--;
+        CalcularTotal();
+    }
+
+});
+
 function RenderizarCarrinho(){
+
+    if(carrinho.length === 0){
+        desconto = 0;
+    }
+
+     CalcularTotal()
 
     const listarItens = document.getElementById('lista-itens-venda');
     listarItens.innerHTML = "";
@@ -246,6 +279,48 @@ function RenderizarCarrinho(){
 
 }
 
+function CalcularTotal(){
+
+    const percentualDesconto = document.getElementById('percentual-desconto');
+    percentualDesconto.textContent = desconto + '%';
+
+    const total = carrinho.reduce((acumulador, produto) => {
+
+        const subTotal = Number(produto.preco) * produto.quantidadeVenda;
+
+        return acumulador + subTotal;
+
+    }, 0);
+
+    const descontoCalculado = (total * desconto) / 100;
+    const totalFinal = total - descontoCalculado;
+
+    
+    const valorSubtotal = document.getElementById('valor-subtotal');
+    const valorTotal = document.getElementById('valor-total');
+    const valorDesconto = document.getElementById('valor-desconto');
+    const descontoFormatado = descontoCalculado.toLocaleString('pt-BR', {
+        style: 'currency',
+        currency: 'BRL'
+    });
+
+    const totalFinalFormatado = totalFinal.toLocaleString('pt-BR', {
+        style: 'currency',
+        currency: 'BRL'
+    });
+
+    const totalFormatado = total.toLocaleString('pt-BR', {
+    style: 'currency',
+    currency: 'BRL'
+    
+    });
+
+    valorSubtotal.textContent = totalFormatado;
+    valorDesconto.textContent = '- ' + descontoFormatado;
+    valorTotal.textContent = totalFinalFormatado;
+
+}
+
 function MostrarToast(mensagem) {
 
     const toast = document.getElementById('toast');
@@ -259,5 +334,5 @@ function MostrarToast(mensagem) {
     },3000);
 
 }
-
+ 
 RenderizarCarrinho();
