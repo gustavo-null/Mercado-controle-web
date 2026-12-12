@@ -6,37 +6,44 @@ body {
 }
 
 .layout-principal {
-    display: flex;
+    display: grid;
+    grid-template-columns: 120px 1fr;
+    grid-template-rows: 90px 1fr;
+    grid-template-areas:
+        "topo cabecalho"
+        "menu conteudo";
     min-height: 100vh;
 }
 
+/* Botão voltar */
+.topo-lateral {
+    grid-area: topo;
+    background-color: #287f9e;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.btn-voltar {
+    background: none;
+    border: 1px solid rgba(255,255,255,0.4);
+    color: white;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
 
 /* Menu lateral */
 .menu-lateral {
-    width: 220px;
+    grid-area: menu;
+    width: auto;
     background-color: #287f9e;
     display: flex;
     flex-direction: column;
-    flex-shrink: 0;
-}
-
-.logo {
-    padding: 25px 20px;
-    border-bottom: 1px solid rgba(255,255,255,0.2);
-}
-
-.logo h2 {
-    font-size: 19px;
-    margin: 0;
-}
-
-.logo span {
-    color: #dcecf2;
-}
-
-.logo p {
-    font-size: 12px;
-    margin: 5px 0 0;
 }
 
 .menu {
@@ -48,13 +55,15 @@ body {
 .menu a {
     color: #E5E7EB;
     text-decoration: none;
-    padding: 13px 18px;
-    font-size: 15px;
+    padding: 13px 12px;
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
 }
 
-.menu a span {
-    margin-right: 10px;
-    font-size: 18px;
+.menu a svg {
+    flex-shrink: 0;
 }
 
 .menu a:hover,
@@ -62,31 +71,18 @@ body {
     background-color: #17617d;
 }
 
-.menu-rodape {
-    margin-top: auto;
-    padding: 20px;
-}
-
-.menu-rodape p {
-    color: #ff9a38;
-    font-weight: bold;
-    margin: 0;
-}
-
-.menu-rodape small {
-    font-size: 11px;
-}
-
-
 /* Conteúdo principal */
 .conteudo {
-    flex: 1;
+    grid-area: conteudo;
     min-width: 0;
+    padding: 25px;
 }
 
+/* Cabeçalho */
 .cabecalho {
+    grid-area: cabecalho;
     background-color: #287f9e;
-    min-height: 110px;
+    min-height: 90px;
     display: flex;
     align-items: center;
     padding: 0 30px;
@@ -94,7 +90,8 @@ body {
 }
 
 .icone-titulo {
-    font-size: 42px;
+    display: flex;
+    align-items: center;
 }
 
 .cabecalho h1 {
@@ -107,21 +104,28 @@ body {
     margin: 5px 0 0;
 }
 
-.usuario {
+.acoes-cabecalho {
     margin-left: auto;
-    font-size: 28px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
 }
 
+.btn-perfil,
+.btn-proximo {
+    background: none;
+    border: none;
+    color: white;
+    cursor: pointer;
+}
 
 /* Área dos relatórios */
 .area-relatorios {
     display: grid;
     grid-template-columns: 1.7fr 1fr;
     gap: 22px;
-    padding: 30px 25px;
     align-items: stretch;
 }
-
 
 /* Painel de filtros */
 .painel-filtros {
@@ -159,7 +163,6 @@ body {
     background-color: #315c76;
 }
 
-
 /* Datas */
 .campos-data {
     display: flex;
@@ -168,7 +171,7 @@ body {
     gap: 12px;
 }
 
-.campo-data input {
+.campos-data input {
     width: 145px;
     padding: 10px;
     background-color: #244d68;
@@ -182,7 +185,6 @@ body {
 .ate {
     font-size: 13px;
 }
-
 
 /* Tipos de relatórios */
 .tipos-titulo {
@@ -212,7 +214,6 @@ body {
     accent-color: #287f9e;
 }
 
-
 /* Botão */
 .botao-gerar {
     display: flex;
@@ -233,7 +234,6 @@ body {
 .botao-gerar button:hover {
     background-color: #e87919;
 }
-
 
 /* Lista de relatórios */
 .lista-relatorios {
@@ -259,7 +259,11 @@ body {
     display: flex;
     justify-content: center;
     align-items: center;
-    font-size: 25px;
+}
+
+.icone-relatorio svg {
+    width: 28px;
+    height: 28px;
 }
 
 .item-relatorio h3 {
@@ -274,70 +278,19 @@ body {
     color: #d4e0e8;
 }
 
-
-/* Ajuste para telas menores */
-@media (max-width: 850px) {
-    .area-relatorios {
-        grid-template-columns: 1fr;
-    }
-
-    .lista-relatorios {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-    }
+/* Resultados */
+#area-resultados {
+    margin-top: 20px;
 }
 
-@media (max-width: 550px) {
-    .menu-lateral {
-        width: 150px;
-    }
-
-    .logo {
-        padding: 18px 10px;
-    }
-
-    .menu a {
-        padding: 12px 10px;
-        font-size: 13px;
-    }
-
-    .cabecalho {
-        padding: 15px;
-    }
-
-    .area-relatorios {
-        padding: 15px;
-    }
-
-    .conteudo-filtros {
-        padding: 18px;
-    }
-
-    .campos-data {
-        flex-wrap: wrap;
-    }
-
-    .campo-data input {
-        width: 125px;
-    }
-
-    .lista-relatorios {
-        grid-template-columns: 1fr;
-    }
-}
-
-.tabela-relatorio{
+.tabela-relatorio {
     background-color: #12344b;
     border: none;
     color: #d4e0e8;
-    margin-left: 40px;
-    width: 65%;
-    margin-left: auto;
-    margin-right: auto;
+    width: 100%;
     margin: 0 auto 30px;
     border-radius: 20px;
     overflow: hidden;
-    
 }
 
 .tabela-relatorio th:nth-child(1),
@@ -377,7 +330,7 @@ body {
 
 .tabela-relatorio th {
     background-color: #204c68;
-    color: #ffffff;
+    color: white;
     padding: 16px;
     font-weight: bold;
     text-align: center;
@@ -388,7 +341,65 @@ body {
     vertical-align: middle;
 }
 
-#area-resultados{
-    text-align: center;
-    font-weight: 600;
+/* Telas menores */
+@media (max-width: 850px) {
+    .layout-principal {
+        grid-template-columns: 100px 1fr;
+        grid-template-rows: 85px 1fr;
+    }
+
+    .area-relatorios {
+        grid-template-columns: 1fr;
+    }
+
+    .lista-relatorios {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (max-width: 550px) {
+    .layout-principal {
+        grid-template-columns: 85px 1fr;
+        grid-template-rows: 75px 1fr;
+    }
+
+    .menu a {
+        padding: 12px 5px;
+        font-size: 11px;
+        gap: 5px;
+    }
+
+    .cabecalho {
+        padding: 10px;
+        gap: 8px;
+    }
+
+    .cabecalho h1 {
+        font-size: 17px;
+    }
+
+    .cabecalho p {
+        font-size: 9px;
+    }
+
+    .conteudo {
+        padding: 15px;
+    }
+
+    .conteudo-filtros {
+        padding: 18px;
+    }
+
+    .campos-data {
+        flex-wrap: wrap;
+    }
+
+    .campos-data input {
+        width: 110px;
+    }
+
+    .lista-relatorios {
+        grid-template-columns: 1fr;
+    }
 }
