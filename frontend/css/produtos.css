@@ -86,3 +86,35 @@ table {
 tbody tr {
     height: 50px;
 }
+
+.pesquisa input {
+    width: 400px;
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    outline: none;
+    max-width: 100%;
+}
+
+.pesquisa button {
+    background-color: #E99543;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 12px 25px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.pesquisa select {
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    background-color: white;
+    color: #183849;
+    cursor: pointer;
+    outline: none;
+}
