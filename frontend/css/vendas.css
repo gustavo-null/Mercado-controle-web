@@ -575,3 +575,14 @@ body {
 #btn-fechar-pix:hover {
     background-color: #e87919;
 }
+
+.btn-remover {
+    background: transparent;
+    border: none;
+    color: black;
+    cursor: pointer;
+}
+
+.btn-remover:hover {
+    color: #ff3333;
+}

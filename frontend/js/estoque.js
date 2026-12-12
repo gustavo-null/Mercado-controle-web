@@ -23,6 +23,18 @@ document.getElementById('botao-pesquisar').addEventListener('click', function(){
     const tabela = document.getElementById('tabela-estoque');
     tabela.innerHTML = ''
     exibirProdutos(produtosFiltrados);
+    if(produtosFiltrados.length > 0){
+    document.getElementById('pesquisa-produto').value = '';
+}
+
+});
+
+document.getElementById('pesquisa-produto').addEventListener('keydown', function(event){
+
+    if(event.key === 'Enter'){
+        event.preventDefault();
+        document.getElementById('botao-pesquisar').click();
+    }
 
 });
 
