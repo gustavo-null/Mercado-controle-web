@@ -72,3 +72,137 @@ body{
     margin:0;
     color: #fff;
 }
+.card {
+    background-color:#24406b;
+    width:272px;
+    height:100px;
+    border-radius:13px;
+    padding:22px;
+    margin-top:10px;
+    color:white;
+}
+.card-conteudo{
+    display:flex;
+    align-items:center;
+    gap:15px;
+    margin-top:-30px;
+}
+.card h3{
+    margin-top:-8px;
+    text-align:center;
+}
+.dados-produtos h2{
+    margin-left:60px;
+}
+.icone img {
+    width: 95px;
+}
+.cartao{
+    display:flex;
+    gap:70px;
+}
+.icone-relatorios img{
+    width:95px;
+    margin-top:-10px;
+}
+.relatorio-conteudo{
+    display:flex;
+    align-items:center;
+    gap:15px;
+    margin-top:-30px;
+}
+.card-relatorios{
+    text-decoration:none;
+}
+.icone-vendas img{
+    width:95px;
+}
+.vendas-conteudo{
+    display:flex;
+    align-items:center;
+    gap:15px;
+    margin-top:-30px;
+}
+.valor-vendas h2{
+    margin-bottom:2px;
+}
+.valor-vendas p{
+    margin-top:0;
+}
+.acesso-rapido{
+    display:grid;
+    grid-template-columns: 1fr 1fr;
+    width:730px;
+    gap:20px;
+}
+.atalho{
+    display:flex;
+    background-color:#24406b;
+    align-items:center;
+    border-radius:12px;
+    color:#fff;
+    text-decoration:none;
+    gap:15px;
+}
+.icone-atalho{
+    width:65px;
+    height:65px;
+    background-color:#2789AD;
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:white;
+    flex-shrink: 0;
+    margin-left:20px;
+}
+.titulo-acesso{
+    color:#fff;
+}
+.painel-atividade{
+    position:absolute;
+    left:773px;
+    top:220px;
+    background-color:#24406b;
+    border-radius:12px;
+    color:#fff;
+    width:320px;
+}
+.atividade{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    padding: 6px 12px;
+    border-bottom:1px solid #a9acbc;
+}
+.atividades-recentes h3{
+    text-align:center;
+    margin:10px 0 4px 0;
+}
+.descricao-atividade{
+    flex:1;
+}
+.descricao-atividade p{
+    margin:0;
+    font-size:16px;
+}
+.descricao-atividade span{
+    margin:0;
+    font-size:13px;
+}
+.icone-atividades{
+    background-color:#a9acbc;
+    width:34px;
+    height:34px;
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:#221c39;
+}
+.atividade:last-child{
+    border-bottom:none
+}
+.tempo-atividade{
+    font-size:13px;
+}

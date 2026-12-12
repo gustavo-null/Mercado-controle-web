@@ -1,6 +1,6 @@
 async function Relatorios() {
  
-    const resposta = await fetch('http://127.0.0.1:3000/produtos');
+    const resposta = await fetch('/produtos');
     const produtos = await resposta.json();
 
     let linha = "";
@@ -58,14 +58,23 @@ document.getElementById('botao-gerar').addEventListener('click', async function(
 
         await RelatorioEstoque();
     }
+
+    if(tipoSelecionado.value === 'vendas'){
+
+        await RelatorioVendas();
+    }
+
+    if(tipoSelecionado.value === 'movimentacoes'){
+
+        await RelatorioMovimentacoes();
+    }
     
 });
 
 async function RelatorioEstoque() {
 
-    const resposta = await fetch('http://127.0.0.1:3000/estoque');
+    const resposta = await fetch('/estoque');
     const estoque = await resposta.json();
-    console.log(estoque);
 
     let linha = "";
 
@@ -105,6 +114,138 @@ async function RelatorioEstoque() {
             <td>${item.quantidade}</td>
             <td>${item.estoque_minimo}</td>
             <td>${situacao}</td>
+
+        </tr>
+        `
+    });
+
+        linha += `
+            </tbody>
+        </table>   
+        `
+
+        document.getElementById('area-resultados').innerHTML = linha;
+
+}
+
+async function RelatorioVendas() {
+
+    const resposta = await fetch('/vendas');
+    const vendas = await resposta.json();
+
+    const dataInicial = document.getElementById('data-inicial').value;
+    const dataFinal = document.getElementById('data-final').value;
+    
+    if(dataInicial && dataFinal && dataInicial > dataFinal){
+        alert('A data inicial não pode ser maior que a data final!')
+        return;
+    }
+
+    const vendasFiltradas = vendas.filter(venda => {
+        const dataVenda = new Date(venda.data_venda).toLocaleDateString('sv-SE');
+
+        return (!dataInicial || dataVenda >= dataInicial) && (!dataFinal || dataVenda <= dataFinal);
+    });
+
+    if(vendasFiltradas.length === 0){
+        document.getElementById('area-resultados').innerHTML = 'Nenhum resultado encontrado';
+        return;
+    }
+
+    let linha = "";
+
+    linha = `
+    <h2>Resultado do relatório</h2>
+    <table class="tabela-relatorio">
+        <thead>
+            <tr>
+                <th>Número da venda</th>
+                <th>Data</th>
+                <th>Cliente</th>
+                <th>Funcionário</th>
+                <th>Valor total</th>
+            </tr>
+        </thead>
+        <tbody>
+    `;
+    
+    vendasFiltradas.forEach(venda =>{
+        const dataFormatada = new Date(venda.data_venda).toLocaleDateString('pt-BR');
+
+        linha += `
+        <tr>
+
+            <td>${venda.id_venda}</td>
+            <td>${dataFormatada}</td>
+            <td>${venda.cliente ?? 'Não informado'}</td>
+            <td>${venda.funcionario}</td>
+            <td>R$ ${venda.valor_total}</td>
+
+        </tr>
+        `
+    });
+
+        linha += `
+            </tbody>
+        </table>   
+        `
+
+        document.getElementById('area-resultados').innerHTML = linha;
+
+}
+
+async function RelatorioMovimentacoes() {
+
+    const resposta = await fetch('/movimentacoes');
+    const movimentacoes = await resposta.json();
+
+    const dataInicial = document.getElementById('data-inicial').value;
+    const dataFinal = document.getElementById('data-final').value;
+
+    if(dataInicial && dataFinal && dataInicial > dataFinal){
+        alert('A data inicial não pode ser maior que a data final! ');
+        return;
+    }
+
+    const movimentacoesFiltradas = movimentacoes.filter(movimentacao => {
+        const dataMovimentacao = new Date(movimentacao.data_movimentacao).toLocaleDateString('sv-SE');
+
+        return (!dataInicial || dataMovimentacao >= dataInicial) && (!dataFinal || dataMovimentacao <= dataFinal);
+    });
+
+    if(movimentacoesFiltradas.length === 0){
+        document.getElementById('area-resultados').innerHTML = 'Nenhum resultado encontrado';
+        return;
+    }
+
+    let linha = "";
+
+    linha = `
+    <h2>Resultado do relatório</h2>
+    <table class="tabela-relatorio">
+        <thead>
+            <tr>
+                <th>Produto</th>
+                <th>Funcionário</th>
+                <th>Tipo</th>
+                <th>Quantidade</th>
+                <th>Data</th>
+            </tr>
+        </thead>
+        <tbody>
+    `;
+    
+    movimentacoesFiltradas.forEach(movimentacao =>{
+        const dataFormatada = new Date(movimentacao.data_movimentacao).toLocaleDateString('pt-BR');
+
+        linha += `
+        <tr>
+
+            <td>${movimentacao.produto}</td>
+            <td>${movimentacao.funcionario}</td>
+            <td>${movimentacao.tipo}</td>
+            <td>${movimentacao.quantidade}</td>
+            <td>${dataFormatada}</td>
 
         </tr>
         `

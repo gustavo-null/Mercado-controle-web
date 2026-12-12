@@ -10,7 +10,7 @@ async function Cadastro() {
         senha:senha 
     }
 
-    const resposta = await fetch('http://127.0.0.1:3000/usuarios', {
+    const resposta = await fetch('/usuarios', {
         method: 'POST',
         headers: {
             'Content-Type': 'application/json'

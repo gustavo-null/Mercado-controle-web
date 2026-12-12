@@ -10,118 +10,111 @@ body {
     min-height: 100vh;
 }
 
-
 /* Menu lateral */
-.menu-lateral {
+
+nav {
+    background-color: hsl(197, 64%, 38%);
     width: 220px;
-    background-color: #287f9e;
-    display: flex;
-    flex-direction: column;
     flex-shrink: 0;
+    min-height: 100vh;
+    padding-top: 155px;
+    box-sizing: border-box;
 }
 
-.logo {
-    padding: 25px 20px;
-    border-bottom: 1px solid rgba(255,255,255,0.2);
-}
-
-.logo h2 {
-    font-size: 19px;
-    margin: 0;
-}
-
-.logo span {
-    color: #dcecf2;
-}
-
-.logo p {
-    font-size: 12px;
-    margin: 5px 0 0;
-}
-
-.menu {
+nav ul {
+    list-style-type: none;
     display: flex;
     flex-direction: column;
-    margin-top: 20px;
-}
-
-.menu a {
-    color: #E5E7EB;
-    text-decoration: none;
-    padding: 13px 18px;
-    font-size: 15px;
-}
-
-.menu a span {
-    margin-right: 10px;
-    font-size: 18px;
-}
-
-.menu a:hover,
-.menu a.ativo {
-    background-color: #17617d;
-}
-
-.menu-rodape {
-    margin-top: auto;
-    padding: 20px;
-}
-
-.menu-rodape p {
-    color: #ff9a38;
-    font-weight: bold;
+    gap: 20px;
+    align-items: stretch;
     margin: 0;
+    padding: 0;
 }
 
-.menu-rodape small {
-    font-size: 11px;
+nav a,
+.botao-avancar {
+    text-decoration: none;
+    color: #E5E7EB;
+    padding: 8px;
+    display: flex;
+    box-sizing: border-box;
+    padding-left: 20px;
+    gap: 10px;
+    align-items: center;
+    transition: background-color 0.25s ease, color 0.25s ease;
 }
 
+nav a:hover,
+.botao-avancar:hover {
+    background-color: #243653;
+    color: #38BDF8;
+}
+
+/* Botões de navegação */
+
+.botao-voltar {
+    position: absolute;
+    top: 30px;
+    left: 70px;
+    display: inline-flex;
+    justify-content: center;
+    padding: 8px;
+    cursor: pointer;
+}
+
+.botao-avancar {
+    position: absolute;
+    right: 45px;
+    top: 22px;
+    padding: 8px;
+    cursor: pointer;
+}
 
 /* Conteúdo principal */
+
 .conteudo {
     flex: 1;
     min-width: 0;
 }
 
-.cabecalho {
-    background-color: #287f9e;
-    min-height: 110px;
-    display: flex;
-    align-items: center;
-    padding: 0 30px;
-    gap: 18px;
-}
+/* Cabeçalho */
 
-.icone-titulo {
-    font-size: 42px;
+.cabecalho {
+    margin-bottom: 25px;
+    background-color: hsl(197, 64%, 38%);
+    padding: 20px;
 }
 
 .cabecalho h1 {
-    font-size: 25px;
+    font-size: 30px;
+    text-align: left;
     margin: 0;
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
 }
 
 .cabecalho p {
-    font-size: 12px;
-    margin: 5px 0 0;
+    margin: 0;
+    margin-left: 48px;
 }
 
-.usuario {
-    margin-left: auto;
-    font-size: 28px;
-}
+/* Espaçamento do conteúdo dos relatórios */
 
+.area-relatorios,
+#area-resultados {
+    margin-left: 25px;
+    margin-right: 25px;
+}
 
 /* Área dos relatórios */
 .area-relatorios {
     display: grid;
     grid-template-columns: 1.7fr 1fr;
     gap: 22px;
-    padding: 30px 25px;
     align-items: stretch;
 }
-
 
 /* Painel de filtros */
 .painel-filtros {
@@ -159,7 +152,6 @@ body {
     background-color: #315c76;
 }
 
-
 /* Datas */
 .campos-data {
     display: flex;
@@ -168,7 +160,7 @@ body {
     gap: 12px;
 }
 
-.campo-data input {
+.campos-data input {
     width: 145px;
     padding: 10px;
     background-color: #244d68;
@@ -182,7 +174,6 @@ body {
 .ate {
     font-size: 13px;
 }
-
 
 /* Tipos de relatórios */
 .tipos-titulo {
@@ -212,7 +203,6 @@ body {
     accent-color: #287f9e;
 }
 
-
 /* Botão */
 .botao-gerar {
     display: flex;
@@ -233,7 +223,6 @@ body {
 .botao-gerar button:hover {
     background-color: #e87919;
 }
-
 
 /* Lista de relatórios */
 .lista-relatorios {
@@ -259,7 +248,11 @@ body {
     display: flex;
     justify-content: center;
     align-items: center;
-    font-size: 25px;
+}
+
+.icone-relatorio svg {
+    width: 28px;
+    height: 28px;
 }
 
 .item-relatorio h3 {
@@ -274,70 +267,20 @@ body {
     color: #d4e0e8;
 }
 
-
-/* Ajuste para telas menores */
-@media (max-width: 850px) {
-    .area-relatorios {
-        grid-template-columns: 1fr;
-    }
-
-    .lista-relatorios {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-    }
+#area-resultados {
+    margin-top: 20px;
+    text-align: center;
+    font-weight: 600;
 }
 
-@media (max-width: 550px) {
-    .menu-lateral {
-        width: 150px;
-    }
-
-    .logo {
-        padding: 18px 10px;
-    }
-
-    .menu a {
-        padding: 12px 10px;
-        font-size: 13px;
-    }
-
-    .cabecalho {
-        padding: 15px;
-    }
-
-    .area-relatorios {
-        padding: 15px;
-    }
-
-    .conteudo-filtros {
-        padding: 18px;
-    }
-
-    .campos-data {
-        flex-wrap: wrap;
-    }
-
-    .campo-data input {
-        width: 125px;
-    }
-
-    .lista-relatorios {
-        grid-template-columns: 1fr;
-    }
-}
-
-.tabela-relatorio{
+.tabela-relatorio {
     background-color: #12344b;
     border: none;
     color: #d4e0e8;
-    margin-left: 40px;
-    width: 65%;
-    margin-left: auto;
-    margin-right: auto;
+    width: 58%;
     margin: 0 auto 30px;
     border-radius: 20px;
     overflow: hidden;
-    
 }
 
 .tabela-relatorio th:nth-child(1),
@@ -377,7 +320,7 @@ body {
 
 .tabela-relatorio th {
     background-color: #204c68;
-    color: #ffffff;
+    color: white;
     padding: 16px;
     font-weight: bold;
     text-align: center;
@@ -386,4 +329,68 @@ body {
 .tabela-relatorio td {
     text-align: center;
     vertical-align: middle;
+    font-weight: 400;
+}
+
+/* Telas menores */
+@media (max-width: 850px) {
+    .layout-principal {
+        grid-template-columns: 100px 1fr;
+        grid-template-rows: 85px 1fr;
+    }
+
+    .area-relatorios {
+        grid-template-columns: 1fr;
+    }
+
+    .lista-relatorios {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (max-width: 550px) {
+    .layout-principal {
+        grid-template-columns: 85px 1fr;
+        grid-template-rows: 75px 1fr;
+    }
+
+    .menu a {
+        padding: 12px 5px;
+        font-size: 11px;
+        gap: 5px;
+    }
+
+    .cabecalho {
+        padding: 10px;
+        gap: 8px;
+    }
+
+    .cabecalho h1 {
+        font-size: 17px;
+    }
+
+    .cabecalho p {
+        font-size: 9px;
+    }
+
+    .conteudo {
+        padding: 15px;
+    }
+
+    .conteudo-filtros {
+        padding: 18px;
+    }
+
+    .campos-data {
+        flex-wrap: wrap;
+    }
+
+    .campos-data input {
+        width: 110px;
+    }
+
+    .lista-relatorios {
+        grid-template-columns: 1fr;
+    }
 }

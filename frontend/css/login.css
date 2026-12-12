@@ -48,8 +48,8 @@ body{
     border:none;
     cursor: pointer;
 }
-.btn:focus{
-    outline:3px solid #f5a72a;
+.btn:hover{
+    background-color:#db7114;
 }
 .options{
     margin-top:-11px;

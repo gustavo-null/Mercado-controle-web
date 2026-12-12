@@ -2,7 +2,7 @@ let listaProdutos = [];
 
 async function carregarEstoque() {
 
-    const resposta = await fetch('http://127.0.0.1:3000/estoque');
+    const resposta = await fetch('/estoque');
     const produtos = await resposta.json();
     listaProdutos = produtos;
 
@@ -23,6 +23,18 @@ document.getElementById('botao-pesquisar').addEventListener('click', function(){
     const tabela = document.getElementById('tabela-estoque');
     tabela.innerHTML = ''
     exibirProdutos(produtosFiltrados);
+    if(produtosFiltrados.length > 0){
+    document.getElementById('pesquisa-produto').value = '';
+}
+
+});
+
+document.getElementById('pesquisa-produto').addEventListener('keydown', function(event){
+
+    if(event.key === 'Enter'){
+        event.preventDefault();
+        document.getElementById('botao-pesquisar').click();
+    }
 
 });
 
