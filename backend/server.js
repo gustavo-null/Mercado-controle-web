@@ -32,6 +32,30 @@ async function iniciarBanco() {
 const app = express();
 const PORT = process.env.PORT || 3000;
 
+if(process.env.RAILWAY_PROJECT_ID){
+
+    app.use(function(req, res, next){
+
+        const usuario = process.env.SITE_USER;
+        const senha = process.env.SITE_PASSWORD;
+
+        if(!usuario || !senha){
+            return res.status(503).send('Acesso indisponivel!');
+        }
+
+        const credenciais = Buffer.from(`${usuario}:${senha}`).toString('base64');
+
+        if(req.headers.authorization === `Basic ${credenciais}`){
+            return next();
+        }
+
+        res.setHeader('WWW-Authenticate', 'Basic realm="Mercado e Controle"');
+        return res.status(401).send('Acesso restrito!');
+
+    });
+
+}
+
 app.use(express.json());
 app.use(cors());
 app.use(express.static(path.join(__dirname, '../frontend')));
