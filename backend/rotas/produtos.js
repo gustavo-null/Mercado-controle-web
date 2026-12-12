@@ -7,7 +7,7 @@ roteador.get('/produtos', async (req, res) => {
 
     try{
         const conexao = await conexaoBanco();
-        const [resultado] = await conexao.query('SELECT * FROM PRODUTO');
+        const [resultado] = await conexao.query('SELECT * FROM produto');
         res.json(resultado)
     }
 
