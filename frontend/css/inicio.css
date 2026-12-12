@@ -78,7 +78,7 @@ body{
     height:100px;
     border-radius:13px;
     padding:22px;
-    margin-top:17px;
+    margin-top:10px;
     color:white;
 }
 .card-conteudo{
@@ -133,7 +133,7 @@ body{
     display:grid;
     grid-template-columns: 1fr 1fr;
     width:730px;
-    gap:30px;
+    gap:20px;
 }
 .atalho{
     display:flex;
@@ -142,7 +142,7 @@ body{
     border-radius:12px;
     color:#fff;
     text-decoration:none;
-    gap:25px;
+    gap:15px;
 }
 .icone-atalho{
     width:65px;
@@ -161,21 +161,48 @@ body{
 }
 .painel-atividade{
     position:absolute;
-    left:780px;
-    top:230px;
+    left:773px;
+    top:220px;
     background-color:#24406b;
     border-radius:12px;
     color:#fff;
-    width:310px;
+    width:320px;
 }
 .atividade{
     display:flex;
     align-items:center;
     gap:10px;
-    padding:0px 12px;
-    border-bottom:1px;
+    padding: 6px 12px;
+    border-bottom:1px solid #a9acbc;
 }
 .atividades-recentes h3{
     text-align:center;
-    margin-bottom:0;
+    margin:10px 0 4px 0;
+}
+.descricao-atividade{
+    flex:1;
+}
+.descricao-atividade p{
+    margin:0;
+    font-size:16px;
+}
+.descricao-atividade span{
+    margin:0;
+    font-size:13px;
+}
+.icone-atividades{
+    background-color:#a9acbc;
+    width:34px;
+    height:34px;
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:#221c39;
+}
+.atividade:last-child{
+    border-bottom:none
+}
+.tempo-atividade{
+    font-size:13px;
 }
