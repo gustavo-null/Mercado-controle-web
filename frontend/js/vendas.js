@@ -169,6 +169,47 @@ function RenderizarCarrinho(){
         itemNome.textContent = produto.nome;
         colProduto.appendChild(itemNome);
 
+        const colQuantidade = document.createElement('div');
+        colQuantidade.className = 'col-quantidade';
+        itemVenda.appendChild(colQuantidade);
+
+        const btnDiminuir = document.createElement('button');
+        btnDiminuir.className = 'btn-qtd';
+        btnDiminuir.textContent = '-';
+        colQuantidade.appendChild(btnDiminuir);
+
+        const valorQtd = document.createElement('span');
+        valorQtd.className = 'valor-qtd';
+        valorQtd.textContent = produto.quantidadeVenda;
+        colQuantidade.appendChild(valorQtd);
+
+        const btnAumentar = document.createElement('button');
+        btnAumentar.className = 'btn-qtd';
+        btnAumentar.textContent = '+';
+        colQuantidade.appendChild(btnAumentar);
+
+        btnDiminuir.addEventListener('click', function() {
+
+            if(produto.quantidadeVenda > 1){
+                produto.quantidadeVenda--;
+                RenderizarCarrinho();
+            }
+
+        });
+
+        btnAumentar.addEventListener('click', function(){
+
+            if(produto.quantidadeVenda >= produto.quantidade){
+                MostrarToast('Estoque insuficiente! ');
+            }
+
+            else{
+                produto.quantidadeVenda++;
+                RenderizarCarrinho();
+            }
+
+        });
+
     });
 
 }
