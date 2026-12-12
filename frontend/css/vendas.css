@@ -173,6 +173,8 @@ body {
   border-radius: 10px;
   z-index: 10;
   margin-top: 5px;
+  max-height: 250px;
+  overflow-y: auto;
 }
 
 .resultado-produto{
@@ -498,4 +500,35 @@ body {
   width: max-content;
   max-width: 90vw;
   text-align: center;
+}
+
+.carrinho-vazio {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  color: #d6ebf7;
+  font-size: 16px;
+  text-align: center;
+}
+
+.carrinho-vazio svg {
+  width: 64px;
+  height: 64px;
+  color: #93b8d1;
+  stroke-width: 1.5;
+  margin-bottom: 8px;
+}
+
+.mensagem-carrinho {
+  font-size: 18px;
+  font-weight: 600;
+  color: #d6ebf7;
+}
+
+.mensagem-secundaria {
+  font-size: 14px;
+  color: #b8d4e7;
 }

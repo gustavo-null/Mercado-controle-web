@@ -1,6 +1,6 @@
 const carrinho = [];
 
-async function BuscarProdutos(selecionarAutomaticamente = false) {
+async function BuscarProdutos(selecionarAutomaticamente = false, listarTodos = false) {
 
     try {
         
@@ -13,7 +13,7 @@ async function BuscarProdutos(selecionarAutomaticamente = false) {
         const resultados = document.getElementById('resultados-pesquisa');
         resultados.innerHTML = "";
 
-        if(pesquisa === ""){
+        if(pesquisa === "" && listarTodos === false){
             MostrarToast('Digite o nome ou código do produto!');
             return;
         }
@@ -25,7 +25,10 @@ async function BuscarProdutos(selecionarAutomaticamente = false) {
         });
 
         if(produtosFiltrados.length === 0){
-            MostrarToast('Nenhum produto encontrado!');
+
+            if(listarTodos === false){
+                MostrarToast('Nenhum produto encontrado!');
+            }
             return;
         }
 
@@ -58,7 +61,9 @@ async function BuscarProdutos(selecionarAutomaticamente = false) {
                     }
 
                 console.log(carrinho);
+                RenderizarCarrinho();
                 resultados.innerHTML = "";
+                document.getElementById('input-busca-produto').value = "";
                 
             });
 
@@ -92,6 +97,82 @@ document.getElementById('input-busca-produto').addEventListener('keydown',functi
     
 });
 
+document.getElementById('input-busca-produto').addEventListener('click', function (event){
+
+    BuscarProdutos(false, true);
+});
+
+document.getElementById('input-busca-produto').addEventListener('input', function (event){
+
+    BuscarProdutos(false, true);
+});
+
+document.addEventListener('click', function(event){
+
+    const buscarContainer = document.getElementById('busca-container')
+    const resultados = document.getElementById('resultados-pesquisa');
+
+    if(!buscarContainer.contains(event.target)){
+        resultados.innerHTML = "";
+    }
+
+});
+
+function RenderizarCarrinho(){
+
+    const listarItens = document.getElementById('lista-itens-venda');
+    listarItens.innerHTML = "";
+    if(carrinho.length === 0){
+
+        const carrinhoVazio = document.createElement('div');
+        carrinhoVazio.className = 'carrinho-vazio';
+        
+        listarItens.appendChild(carrinhoVazio);
+
+        const iconeCarrinho = document.createElement('i');
+        iconeCarrinho.setAttribute('data-lucide', 'shopping-cart');
+        carrinhoVazio.appendChild(iconeCarrinho);
+
+        const mensagem = document.createElement('p');
+        mensagem.className = 'mensagem-carrinho';
+        mensagem.textContent = 'Nenhum produto adicionado a venda';
+        carrinhoVazio.appendChild(mensagem);
+
+        const mensagemSecundaria = document.createElement('p');
+        mensagemSecundaria.className = 'mensagem-secundaria';
+        mensagemSecundaria.textContent = 'Pesquise um produto para iniciar a venda.';
+        carrinhoVazio.appendChild(mensagemSecundaria);
+
+        lucide.createIcons();
+        return;
+
+    }
+
+    carrinho.forEach((produto, index) =>{
+
+        const itemVenda = document.createElement('div');
+        itemVenda.className = 'item-venda';
+        listarItens.appendChild(itemVenda);
+
+        const colProduto = document.createElement('div');
+        colProduto.className = 'col-produto';
+
+        itemVenda.appendChild(colProduto);
+
+        const itemNumero = document.createElement('span');
+        itemNumero.className = 'item-numero'
+        itemNumero.textContent = index + 1;
+        colProduto.appendChild(itemNumero);
+
+        const itemNome = document.createElement('span');
+        itemNome.className = 'item-nome';
+        itemNome.textContent = produto.nome;
+        colProduto.appendChild(itemNome);
+
+    });
+
+}
+
 function MostrarToast(mensagem) {
 
     const toast = document.getElementById('toast');
@@ -105,3 +186,5 @@ function MostrarToast(mensagem) {
     },3000);
 
 }
+
+RenderizarCarrinho();
