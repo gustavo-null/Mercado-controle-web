@@ -188,6 +188,29 @@ function RenderizarCarrinho(){
         btnAumentar.textContent = '+';
         colQuantidade.appendChild(btnAumentar);
 
+        const colPreco = document.createElement('div');
+        colPreco.className = 'col-preco';
+        colPreco.textContent = Number(produto.preco).toLocaleString('pt-BR', {style: 'currency', currency: 'BRL'});
+        itemVenda.appendChild(colPreco);
+
+        const subTotal = Number(produto.preco) * produto.quantidadeVenda;
+        const colSubtotal = document.createElement('div');
+        colSubtotal.className = 'col-subtotal';
+        colSubtotal.textContent = subTotal.toLocaleString('pt-BR', {style: 'currency', currency: 'BRL'});
+        itemVenda.appendChild(colSubtotal);
+
+        const colAcao = document.createElement('div');
+        colAcao.className = 'col-acao';
+
+        const btnRemover = document.createElement('button');
+        btnRemover.className ='btn-remover';
+
+        const iconeLixeira = document.createElement('i');
+        iconeLixeira.setAttribute('data-lucide', 'trash-2');
+        btnRemover.appendChild(iconeLixeira);
+        colAcao.appendChild(btnRemover);
+        itemVenda.appendChild(colAcao);
+
         btnDiminuir.addEventListener('click', function() {
 
             if(produto.quantidadeVenda > 1){
@@ -210,7 +233,16 @@ function RenderizarCarrinho(){
 
         });
 
+        btnRemover.addEventListener('click', function(){
+
+        carrinho.splice(index, 1);
+        RenderizarCarrinho();
+
+        });
+
     });
+
+    lucide.createIcons();
 
 }
 
