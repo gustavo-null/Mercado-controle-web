@@ -1,4 +1,5 @@
 const express = require('express');
+const path = require('path');
 const cors = require('cors');
 
 const conexaoBanco = require('./database/conexao');
@@ -13,9 +14,11 @@ async function iniciarBanco() {
     try{
         await conexaoBanco();
         console.log("Banco de dados conectado com sucesso! ");
-        app.listen(3000, () =>{
-        console.log("Servidor rodando na porta 3000!")
-});
+        app.listen(PORT, '0.0.0.0', () => {
+        console.log(`Servidor rodando na porta ${PORT}!`);
+        console.log(`Acesse: http://localhost:${PORT}`);
+    });
+
     }
 
     catch(error){
@@ -27,9 +30,11 @@ async function iniciarBanco() {
 }
 
 const app = express();
+const PORT = process.env.PORT || 3000;
 
 app.use(express.json());
 app.use(cors());
+app.use(express.static(path.join(__dirname, '../frontend')));
 app.use(rotasProdutos);
 app.use(rotasEstoque);
 app.use(rotasUsuarios);

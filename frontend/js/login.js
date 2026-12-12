@@ -8,7 +8,7 @@ async function Login() {
         senha: senha
     };
 
-    const resposta = await fetch('http://127.0.0.1:3000/login', {
+    const resposta = await fetch('/login', {
 
         method: 'POST',
         headers: {

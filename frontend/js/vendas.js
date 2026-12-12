@@ -5,7 +5,7 @@ async function BuscarProdutos(selecionarAutomaticamente = false, listarTodos = f
 
     try {
         
-        const resposta = await fetch('http://localhost:3000/produtos');
+        const resposta = await fetch('/produtos');
         const produtos = await resposta.json();
         console.log(produtos);
 

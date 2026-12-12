@@ -1,6 +1,6 @@
 async function Relatorios() {
  
-    const resposta = await fetch('http://127.0.0.1:3000/produtos');
+    const resposta = await fetch('/produtos');
     const produtos = await resposta.json();
 
     let linha = "";
@@ -73,7 +73,7 @@ document.getElementById('botao-gerar').addEventListener('click', async function(
 
 async function RelatorioEstoque() {
 
-    const resposta = await fetch('http://127.0.0.1:3000/estoque');
+    const resposta = await fetch('/estoque');
     const estoque = await resposta.json();
 
     let linha = "";
@@ -130,7 +130,7 @@ async function RelatorioEstoque() {
 
 async function RelatorioVendas() {
 
-    const resposta = await fetch('http://127.0.0.1:3000/vendas');
+    const resposta = await fetch('/vendas');
     const vendas = await resposta.json();
 
     const dataInicial = document.getElementById('data-inicial').value;
@@ -196,7 +196,7 @@ async function RelatorioVendas() {
 
 async function RelatorioMovimentacoes() {
 
-    const resposta = await fetch('http://127.0.0.1:3000/movimentacoes');
+    const resposta = await fetch('/movimentacoes');
     const movimentacoes = await resposta.json();
 
     const dataInicial = document.getElementById('data-inicial').value;

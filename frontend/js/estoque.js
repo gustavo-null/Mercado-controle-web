@@ -2,7 +2,7 @@ let listaProdutos = [];
 
 async function carregarEstoque() {
 
-    const resposta = await fetch('http://127.0.0.1:3000/estoque');
+    const resposta = await fetch('/estoque');
     const produtos = await resposta.json();
     listaProdutos = produtos;
 
