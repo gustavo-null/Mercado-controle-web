@@ -129,3 +129,33 @@ body{
 .valor-vendas p{
     margin-top:0;
 }
+.acesso-rapido{
+    display:grid;
+    grid-template-columns: 1fr 1fr;
+    width:730px;
+    gap:30px;
+}
+.atalho{
+    display:flex;
+    background-color:#185177;
+    align-items:center;
+    border-radius:12px;
+    color:#fff;
+    text-decoration:none;
+    gap:25px;
+}
+.icone-atalho{
+    width:65px;
+    height:65px;
+    background-color:#2789AD;
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:white;
+    flex-shrink: 0;
+    margin-left:20px;
+}
+.titulo-acesso{
+    color:#fff;
+}
