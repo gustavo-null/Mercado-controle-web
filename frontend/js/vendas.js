@@ -130,7 +130,7 @@ btnDescontoMais.addEventListener('click', function(){
     }
 
     if(desconto < 100){
-        desconto++
+        desconto = Math.min(100, desconto + 1)
         CalcularTotal();
     }
 
@@ -139,9 +139,36 @@ btnDescontoMais.addEventListener('click', function(){
 btnDescontoMenos.addEventListener('click', function(){
 
     if(desconto > 0){
-        desconto--;
+        desconto = Math.max(0, desconto - 1)
         CalcularTotal();
     }
+
+});
+
+const inputDesconto = document.getElementById('percentual-desconto');
+
+    inputDesconto.addEventListener('change', function(){
+
+        if(carrinho.length === 0){
+
+           MostrarToast('Adicione um produto antes de aplicar o desconto')
+            inputDesconto.value = 0;
+            return;
+        }
+
+        desconto = Number(inputDesconto.value);
+
+        if(desconto < 0){
+
+            desconto = 0
+        }
+
+        if(desconto > 100){
+
+            desconto = 100;
+        }
+  
+        CalcularTotal();
 
 });
 
@@ -318,7 +345,7 @@ function RenderizarCarrinho(){
 function CalcularTotal(){
 
     const percentualDesconto = document.getElementById('percentual-desconto');
-    percentualDesconto.textContent = desconto + '%';
+    percentualDesconto.value = desconto;
 
     const total = carrinho.reduce((acumulador, produto) => {
 
