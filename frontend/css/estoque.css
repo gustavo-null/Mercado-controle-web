@@ -190,3 +190,7 @@ tr{
 .vencimento { background-color: #FED7AA; color: #7C2D12; font-weight: 600; }
 
 .vencido {background-color: #EF4444; color: #7C2D12; font-weight: 600;}
+
+.menu-item.ativo {
+    background-color: #16536d;
+}

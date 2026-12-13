@@ -603,3 +603,7 @@ body {
 .btn-remover:hover {
     color: #ff3333;
 }
+
+.menu-item.ativo {
+    background-color: #16536d;
+}

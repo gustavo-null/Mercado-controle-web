@@ -24,31 +24,37 @@ body{
     background-color:#243653;
     color:#38BDF8;
 }
-.menu{
-    display:flex;
-    flex-direction:column;
-    align-items:stretch;
+
+.menu {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
     width: 220px;
     gap: 20px;
-    background-color:#237c9f;
-    height:580px;
-    position:relative;
-    padding-top:34px;
+    background-color: hsl(197, 64%, 38%);
+    min-height: calc(100vh - 118px);
+    position: relative;
+    padding-top: 37px;
+    box-sizing: border-box;
 }
-.btn-menu{
-    background-color:transparent;
-    border:none;
-    color:#fff;
-    margin-top:0px;
-    font-family:inherit;
-    font-size: 15px;
+
+
+.btn-menu {
+    background-color: transparent;
+    border: none;
+    color: #E5E7EB;
+    font-family: 'Segoe UI', sans-serif;
+    font-size: 16px;
+    font-weight: 400;
     display: flex;
     align-items: center;
     gap: 10px;
-    padding-left: 20px;
-    padding:8px 25px;
+    padding: 8px 8px 8px 20px;
+    box-sizing: border-box;
     cursor: pointer;
+    transition: background-color 0.25s ease, color 0.25s ease;
 }
+
 .btn-menu:hover{
     background-color:#243653;
     color:#38BDF8;
@@ -205,4 +211,8 @@ body{
 }
 .tempo-atividade{
     font-size:13px;
+}
+
+.btn-menu.ativo {
+    background-color: #16536d;
 }
