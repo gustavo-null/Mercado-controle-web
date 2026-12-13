@@ -6,7 +6,17 @@ async function carregarEstoque() {
     const produtos = await resposta.json();
     listaProdutos = produtos;
 
-    exibirProdutos(listaProdutos);
+    const parametros = new URLSearchParams(window.location.search);
+    const filtro = parametros.get('filtro');
+
+    if(filtro === 'falta'){
+        document.getElementById('filtro-falta').click();
+    }
+
+    else{
+
+        exibirProdutos(listaProdutos);
+    }
     
 }
 

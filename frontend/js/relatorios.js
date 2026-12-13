@@ -258,3 +258,33 @@ async function RelatorioMovimentacoes() {
 
         document.getElementById('area-resultados').innerHTML = linha;
 }
+
+function CarregarRelatorioSemanal() {
+
+    const parametro = new URLSearchParams(window.location.search);
+    const periodo = parametro.get('periodo');
+
+    if(periodo === 'semanal'){
+
+        const hoje = new Date();
+        const dataInicial = new Date();
+        dataInicial.setDate(hoje.getDate() - 6);
+
+        const inicioFormatado = dataInicial.toLocaleDateString('sv-SE'); 
+        const fimFormatado = hoje.toLocaleDateString('sv-SE');
+
+        const campoInicio = document.getElementById('data-inicial');
+        const campoFim = document.getElementById('data-final');
+        campoInicio.value = inicioFormatado;
+        campoFim.value = fimFormatado;
+
+        const opcaoVendas = document.querySelector('input[name="relatorio"][value="vendas"]');
+        opcaoVendas.checked = true;
+
+        document.getElementById('botao-gerar').click();
+
+    }
+
+}
+
+CarregarRelatorioSemanal();
