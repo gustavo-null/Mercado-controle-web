@@ -74,7 +74,7 @@ body{
 }
 .card {
     background-color:#24406b;
-    width:272px;
+    width:302px;
     height:100px;
     border-radius:13px;
     padding:22px;
@@ -132,7 +132,7 @@ body{
 .acesso-rapido{
     display:grid;
     grid-template-columns: 1fr 1fr;
-    width:730px;
+    width:770px;
     gap:20px;
 }
 .atalho{
@@ -161,12 +161,12 @@ body{
 }
 .painel-atividade{
     position:absolute;
-    left:773px;
-    top:220px;
+    left:833px;
+    top:240px;
     background-color:#24406b;
     border-radius:12px;
     color:#fff;
-    width:320px;
+    width:340px;
 }
 .atividade{
     display:flex;
