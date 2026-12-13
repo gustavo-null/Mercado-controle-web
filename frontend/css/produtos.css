@@ -87,43 +87,21 @@ tbody tr {
     height: 50px;
 }
 
-.pesquisa input {
-    width: 400px;
-    padding: 12px;
-    border: none;
-    border-radius: 8px;
-    font-size: 14px;
-    outline: none;
-    max-width: 100%;
+.botoes-produtos {
+    display: flex;
+    justify-content: space-around;
+    gap: 40px;
+    margin-top: 30px;
+    margin-bottom: 50px;
 }
 
-.pesquisa button {
-    background-color: #E99543;
+.botoes-produtos button {
+    width: 45%;
+    padding: 14px;
+    background-color: #F7932F;
     color: white;
     border: none;
-    border-radius: 8px;
-    padding: 12px 25px;
-    font-size: 14px;
-    font-weight: bold;
+    border-radius: 12px;
+    font-size: 16px;
     cursor: pointer;
-}
-
-.pesquisa select {
-    padding: 12px;
-    border: none;
-    border-radius: 8px;
-    font-size: 14px;
-    background-color: white;
-    color: #183849;
-    cursor: pointer;
-    outline: none;
-}
-
-.pesquisa {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin-top: 25px;
-    margin-bottom: 20px;
 }
