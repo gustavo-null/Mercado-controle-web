@@ -7,6 +7,8 @@
 
     <link rel="stylesheet" href="css/produtos.css">
     
+<script src="https://unpkg.com/lucide@latest"></script>
+
 </head>
 <body>
     
@@ -14,23 +16,45 @@
         <h2>Mercado e Controle</h2>
         <nav>
             <ul>
-                <li>Início</li>
-                <li class="ativo">Produtos</li>
-                <li>Vendas</li>
-                <li>Estoque</li>
-                <li>Relatórios</li>
+                <li>
+    <i data-lucide="house"></i>
+    Início
+    </li>
+               <li class="ativo">
+    <i data-lucide="package"></i>
+    Produtos
+</li>
+         <li>
+    <i data-lucide="square-check"></i>
+    Vendas
+</li>
+           <li>
+    <i data-lucide="hand-truck"></i>
+    Estoque
+</li>
+             <li>
+    <i data-lucide="chart-no-axes-combined"></i>
+    Relatórios
+</li>
             </ul>
         </nav>
     </aside>
 
     <main class="conteudo">
 
-        <h1>Produtos</h1>
+       <h1>
+    <i data-lucide="package"></i>
+    Produtos
+</h1>
         <p>Controle e gerencie seus produtos</p>
 
         <div class="botoes-produtos">
     <button type="button">Cadastrar Produtos</button>
-    <button type="button">Buscar Produtos</button>
+    <button type="button">
+    <i data-lucide="search"></i>
+    Buscar Produtos
+</button>
+
 </div>
 
         <table>
@@ -88,5 +112,10 @@
         </table>
 
     </main>
+
+    <script>
+    lucide.createIcons();
+</script>
+
 </body>
 </html>

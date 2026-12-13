@@ -40,7 +40,16 @@ body {
 .sidebar li {
     padding: 10px;
     font-size: 18px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
 }
+
+.sidebar li i {
+    width: 20px;
+    height: 20px;
+}
+
 .sidebar li.ativo {
     background-color: #14546B;
     border-radius: 8px;
@@ -104,4 +113,22 @@ tbody tr {
     border-radius: 12px;
     font-size: 16px;
     cursor: pointer;
+}
+
+.botoes-produtos button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.conteudo h1 {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.conteudo h1 i {
+    width: 30px;
+    height: 30px;
 }
