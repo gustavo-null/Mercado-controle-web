@@ -348,3 +348,22 @@ td:last-child {
 .tabela-container tbody {
     min-height: 378px;
 }
+
+main > header h1 {
+    font-size: 30px;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+main > header h1 svg {
+    width: 50px;
+    height: 50px;
+}
+
+main > header p {
+    font-size: 18px;
+    margin-left: 58px;
+    margin-top: 0;
+}
