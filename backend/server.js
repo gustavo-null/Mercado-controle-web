@@ -9,24 +9,31 @@ const rotasUsuarios = require('./rotas/usuarios');
 const rotasVendas = require('./rotas/vendas');
 const rotasMovimentacao = require('./rotas/movimentacoes');
 
-async function iniciarBanco() {
+async function iniciarBanco(){
 
-    try{
-        await conexaoBanco();
-        console.log("Banco de dados conectado com sucesso! ");
+    try {
+
+        const conexao = await conexaoBanco();
+
+        await conexao.query('SELECT 1');
+
+        console.log("Banco de dados conectado com sucesso!");
+
         app.listen(PORT, '0.0.0.0', () => {
-        console.log(`Servidor rodando na porta ${PORT}!`);
-        console.log(`Acesse: http://localhost:${PORT}`);
-    });
 
-    }
+            console.log(`Servidor rodando na porta ${PORT}!`);
+            console.log(`Acesse: http://localhost:${PORT}`);
 
-    catch(error){
+        });
+
+    } catch(error){
+
         console.error(error);
-        console.log("Erro ao conectar banco de dados! ");
-        return;
+        console.log("Erro ao conectar banco de dados!");
+        process.exit(1);
+
     }
-    
+
 }
 
 const app = express();
