@@ -286,3 +286,65 @@ td:last-child {
     height: 50px !important;
     stroke-width: 1.5;
 }
+
+
+.tabela-container {
+    width: 92%;
+    height: 450px;
+    margin: 30px auto;
+    overflow-y: auto;
+    overflow-x: auto;
+    border-radius: 35px;
+    background-color: #BFDCF2;
+}
+
+.tabela-container table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    margin: 0;
+}
+
+.tabela-container thead {
+    background-color: #3F789C;
+    color: white;
+}
+
+.tabela-container th {
+    height: 72px;
+    padding: 10px;
+    text-align: center;
+    font-size: 22px;
+    border-right: 1px solid #315B85;
+    position: sticky;
+    top: 0;
+    background-color: #3F789C;
+    z-index: 2;
+}
+
+.tabela-container tbody {
+    background-color: #BFDCF2;
+    color: #183849;
+}
+
+.tabela-container td {
+    height: 52px;
+    padding: 0 15px;
+    text-align: center;
+    font-size: 16px;
+    border-right: 1px solid #315B85;
+    border-bottom: 1px solid #315B85;
+}
+
+.tabela-container th:last-child,
+.tabela-container td:last-child {
+    border-right: none;
+}
+
+.tabela-container tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.tabela-container tbody {
+    min-height: 378px;
+}
