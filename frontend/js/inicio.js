@@ -54,12 +54,25 @@ async function CarregarAtividadesRecentes() {
     const resposta = await fetch('/movimentacoes');
     const movimentacoes = await resposta.json();
 
-    movimentacoes.sort((a, b) => {
-    return new Date(b.data_movimentacao) - new Date(a.data_movimentacao);
+    const respostaVendas = await fetch('/vendas');
+    const vendas = await respostaVendas.json();
 
+    const vendasAtividades = vendas.map(venda => {
+    return {
+        tipo: 'venda',
+        data_movimentacao: venda.data_venda,
+        valor_total: venda.valor_total
+        };
     });
 
-    const atividadesRecentes = movimentacoes.slice(0, 5);
+    const atividades = [...movimentacoes, ...vendasAtividades];
+
+    atividades.sort((a, b) => {
+    return new Date(b.data_movimentacao) - new Date(a.data_movimentacao);
+    });
+
+    const atividadesRecentes = atividades.slice(0, 5);
+   
     const listaAtividades = document.getElementById('lista-atividades');
     listaAtividades.innerHTML = '';
     
@@ -73,6 +86,10 @@ async function CarregarAtividadesRecentes() {
 
         if(atividade.tipo === 'entrada'){
             icone.setAttribute('data-lucide', 'package-plus');
+        }
+
+        else if(atividade.tipo === 'venda'){
+            icone.setAttribute('data-lucide', 'shopping-cart');
         }
 
         else{
@@ -91,6 +108,10 @@ async function CarregarAtividadesRecentes() {
             tituloAtividade.textContent = 'Entrada de estoque';
         }
 
+        else if(atividade.tipo === 'venda'){
+            tituloAtividade.textContent = 'Venda realizada';
+        }
+
         else{
 
             tituloAtividade.textContent = 'Saída de estoque';
@@ -98,7 +119,16 @@ async function CarregarAtividadesRecentes() {
         descricaoAtividade.appendChild(tituloAtividade);
         const detalhesAtividade = document.createElement('span');
 
-        detalhesAtividade.textContent = `${atividade.produto} - ${atividade.quantidade} un.`
+        if (atividade.tipo === 'venda') {
+            detalhesAtividade.textContent = Number(atividade.valor_total).toLocaleString('pt-BR', {
+            style: 'currency',
+            currency: 'BRL'
+            });
+        }
+        else {
+            detalhesAtividade.textContent = `${atividade.produto} - ${atividade.quantidade} un.`;
+        }
+
         descricaoAtividade.appendChild(detalhesAtividade);
         linhaAtividade.appendChild(descricaoAtividade);
 
