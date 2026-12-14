@@ -1,47 +1,106 @@
+
 body {
-    background-color: #0B2638;
+    background-color: #243653;
     margin: 0;
     font-family: 'Segoe UI', sans-serif;
-    color: white;
-}
-.conteudo {
-    margin-left: 195px;
-    padding: 30px;
+    color: #E5E7EB;
 }
 
-.conteudo h1 {
-    font-size: 28px;
-    margin-bottom: 5px;
+.layout-principal {
+    display: flex;
 }
 
-.conteudo p {
-    color: #A9BBC8;
-    font-size: 14px;
-    margin-top: 0;
-}
-
-.sidebar {
-    width: 185px;
-    height: calc(100vh - 150px);
-    background-color: #237F9C;
-    position: fixed;
-    top: 150px;
-    left: 0;
-    padding: 20px;
+nav {
+    background-color: hsl(197, 64%, 38%);
+    width: 220px;
+    min-height: 100vh;
+    padding-top: 155px;
     box-sizing: border-box;
+    flex-shrink: 0;
 }
 
-.sidebar ul {
+nav ul {
     list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    align-items: stretch;
+    margin: 0;
     padding: 0;
-    margin-top: 30px;
 }
 
-.sidebar li {
-    width: calc(100% + 40px);
-    margin-left: -20px;
-    padding: 0;
+nav a {
+    text-decoration: none;
+    color: #E5E7EB;
+    padding: 8px;
+    padding-left: 20px;
+    display: flex;
     box-sizing: border-box;
+    gap: 10px;
+    align-items: center;
+    transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+nav a:hover {
+    background-color: #243653;
+    color: #38BDF8;
+}
+
+nav a.ativo {
+    background-color: #243653;
+    color: #E5E7EB;
+}
+
+nav a i {
+    width: 24px;
+    height: 24px;
+}
+
+.botao-voltar {
+    position: absolute;
+    top: 30px;
+    left: 70px;
+    display: inline-flex;
+    justify-content: center;
+    padding: 8px;
+    cursor: pointer;
+}
+
+.botao-avancar {
+    position: absolute;
+    right: 45px;
+    top: 22px;
+    padding: 8px;
+    cursor: pointer;
+}
+
+main {
+    flex: 1;
+    min-width: 0;
+}
+
+header {
+    margin-bottom: 25px;
+    background-color: hsl(197, 64%, 38%);
+    padding: 20px;
+}
+
+h1 {
+    font-size: 30px;
+    text-align: left;
+    margin: 0 0 6px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+h1 i {
+    width: 50px;
+    height: 50px;
+}
+
+header p {
+    margin: 0 0 0 48px;
 }
 
 table {
@@ -200,4 +259,30 @@ td:last-child {
     width: 26px;
     height: 26px;
     flex-shrink: 0;
+}
+
+.botao-voltar,
+.botao-avancar {
+    width: 66px;
+    height: 66px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    box-sizing: border-box;
+    color: #E5E7EB;
+}
+
+.botao-voltar i,
+.botao-avancar i {
+    width: 66px;
+    height: 66px;
+    stroke-width: 1.5;
+}
+
+.botao-voltar svg,
+.botao-avancar svg {
+    width: 50px !important;
+    height: 50px !important;
+    stroke-width: 1.5;
 }

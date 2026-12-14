@@ -12,68 +12,65 @@
 </head>
 <body>
 
-    <header class="cabecalho">
-   <div class="cabecalho-esquerdo">
-    <button type="button" class="btn-voltar">
-        <i data-lucide="arrow-left"></i>
-    </button>
+    <div class="layout-principal">
 
-    <i data-lucide="package" class="icone-cabecalho"></i>
-
-    <div class="titulo-cabecalho">
-        <h1>Produtos</h1>
-        <p>Controle e gerencie seus produtos</p>
-    </div>
-</div>
-
-   <div class="cabecalho-direito">
-    <i data-lucide="arrow-right"></i>
-</div>
-</header>
-    
-    <aside class="sidebar">
         <nav>
+            <a href="vendas.html" class="botao-voltar">
+                <i data-lucide="arrow-left"></i>
+            </a>
+
             <ul>
-    <li>
-    <a href="inicio.html">
-        <i data-lucide="house"></i>
-        Início
-    </a>
-</li>
+                <li>
+                    <a href="inicio.html">
+                        <i data-lucide="house"></i>
+                        Início
+                    </a>
+                </li>
 
-<li class="ativo">
-    <a href="produtos.html">
-        <i data-lucide="package"></i>
-        Produtos
-    </a>
-</li>
+                <li>
+                    <a href="produtos.html" class="menu-item ativo">
+                        <i data-lucide="package"></i>
+                        Produtos
+                    </a>
+                </li>
 
-<li>
-    <a href="vendas.html">
-        <i data-lucide="square-check"></i>
-        Vendas
-    </a>
-</li>
+                <li>
+                    <a href="vendas.html">
+                        <i data-lucide="square-check"></i>
+                        Vendas
+                    </a>
+                </li>
 
-<li>
-    <a href="estoque.html">
-        <i data-lucide="hand-truck"></i>
-        Estoque
-    </a>
-</li>
+                <li>
+                    <a href="estoque.html">
+                        <i data-lucide="hand-truck"></i>
+                        Estoque
+                    </a>
+                </li>
 
-<li>
-    <a href="relatorios.html">
-        <i data-lucide="chart-no-axes-combined"></i>
-        Relatórios
-    </a>
-</li>
+                <li>
+                    <a href="relatorios.html">
+                        <i data-lucide="chart-no-axes-combined"></i>
+                        Relatórios
+                    </a>
+                </li>
             </ul>
         </nav>
-    </aside>
 
-    <main class="conteudo">
+        <main>
+            <a href="estoque.html" class="botao-avancar">
+                <i data-lucide="arrow-right"></i>
+            </a>
 
+            <header>
+                <h1>
+                    <i data-lucide="package"></i>
+                    Produtos
+                </h1>
+                <p>Controle e gerencie seus produtos</p>
+            </header>
+
+<div class="conteudo">
     
         <div class="botoes-produtos">
     <button type="button">Cadastrar Produtos</button>
@@ -138,11 +135,13 @@
 
         </table>
 
-    </main>
-
+        </div>
+        </main>
+    </div>
+    
     <script>
-    lucide.createIcons();
-</script>
+        lucide.createIcons();
+    </script>
 
 </body>
 </html>
