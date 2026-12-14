@@ -24,6 +24,7 @@ async function Login() {
 
         const resultado = JSON.parse(mensagem);
         sessionStorage.setItem('id_usuario', resultado.id_usuario);
+        sessionStorage.setItem('nome_usuario', resultado.nome);
 
         console.log(mensagem);
         document.getElementById('mensagem').style.color = 'green';
