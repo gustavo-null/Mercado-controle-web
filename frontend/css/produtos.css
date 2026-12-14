@@ -38,11 +38,22 @@ body {
 }
 
 .sidebar li {
-    padding: 10px;
+    width: calc(100% + 40px);
+    margin-left: -20px;
+    padding: 10px 20px;
+    box-sizing: border-box;
     font-size: 18px;
     display: flex;
     align-items: center;
     gap: 12px;
+    transition: background-color 0.2s ease;
+}
+
+.sidebar li:hover {
+    background-color: #14546B;
+    border-radius: 8px;
+    transition: background-color 0.2s ease;
+    cursor: pointer;
 }
 
 .sidebar li i {
@@ -95,7 +106,7 @@ table {
 }
 
 tbody tr {
-    height: 50px;
+    height: 52px;
 }
 
 .botoes-produtos {
@@ -173,4 +184,14 @@ tbody tr {
 
 .cabecalho-direito > i {
     color: white;
+}
+
+tbody tr:hover {
+    background-color: #C5DCEB;
+    transition: background-color 0.2s ease;
+}
+
+th:last-child,
+td:last-child {
+    border-right: none;
 }
