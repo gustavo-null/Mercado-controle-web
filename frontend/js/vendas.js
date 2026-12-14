@@ -176,7 +176,7 @@ const btnFinalizarVenda = document.getElementById('btn-finalizar-venda');
 const modalPix = document.getElementById('modal-pix');
 const btnFecharPix = document.getElementById('btn-fechar-pix');
 
-btnFinalizarVenda.addEventListener('click', function(){
+btnFinalizarVenda.addEventListener('click', async function(){
 
     if(carrinho.length === 0){
         MostrarToast('Adicione produtos antes de finalizar a venda!');
@@ -195,10 +195,17 @@ btnFinalizarVenda.addEventListener('click', function(){
         return;
     }
 
-    MostrarToast('Venda simulada com sucesso!');
-    carrinho.length = 0;
-    formaPagamento.checked = false;
-    RenderizarCarrinho();
+    btnFinalizarVenda.disabled = true;
+
+    const vendaRegistrada = await RegistrarVenda();
+
+    btnFinalizarVenda.disabled = false;
+
+    if(vendaRegistrada){
+        carrinho.length = 0;
+        formaPagamento.checked = false;
+        RenderizarCarrinho();
+    }
 
 });
 
@@ -382,20 +389,64 @@ function CalcularTotal(){
     valorDesconto.textContent = '- ' + descontoFormatado;
     valorTotal.textContent = totalFinalFormatado;
 
+    return totalFinal;
+
 }
 
-function MostrarToast(mensagem) {
+async function RegistrarVenda() {
+
+    try {
+
+        const valorTotalVenda = CalcularTotal();
+
+        const idUsuario = Number(sessionStorage.getItem('id_usuario'));
+
+        const dadosVenda = {
+            valor_total: valorTotalVenda,
+            id_usuario: idUsuario
+        };
+
+        const resposta = await fetch('/vendas', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(dadosVenda)
+        });
+
+        const mensagem = await resposta.text();
+
+        if(resposta.ok){
+            MostrarToast(mensagem);
+            return true;
+        }
+        else{
+            MostrarToast(mensagem);
+            return false;
+        }
+
+    } catch (error) {
+
+        console.error(error);
+        MostrarToast('Erro ao conectar com o servidor!');
+        return false;
+
+    }
+
+}
+
+
+function MostrarToast(mensagem){
 
     const toast = document.getElementById('toast');
+
     toast.textContent = mensagem;
     toast.style.display = 'block';
 
     setTimeout(() => {
-
-        toast.style.display = 'none'
-
-    },3000);
+        toast.style.display = 'none';
+    }, 3000);
 
 }
- 
+
 RenderizarCarrinho();
