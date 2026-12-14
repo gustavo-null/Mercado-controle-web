@@ -65,7 +65,20 @@ async function CarregarAtividadesRecentes() {
         };
     });
 
-    const atividades = [...movimentacoes, ...vendasAtividades];
+    const respostaProdutos = await fetch('/produtos');
+    const produtos = await respostaProdutos.json();
+
+    const produtosAtividades = produtos
+        .filter(produto => produto.data_cadastro)
+        .map(produto => {
+        return {
+            tipo: 'cadastro',
+            data_movimentacao: produto.data_cadastro,
+            produto: produto.nome
+        };
+    });
+
+    const atividades = [...movimentacoes, ...vendasAtividades, ...produtosAtividades];
 
     atividades.sort((a, b) => {
     return new Date(b.data_movimentacao) - new Date(a.data_movimentacao);
@@ -92,6 +105,10 @@ async function CarregarAtividadesRecentes() {
             icone.setAttribute('data-lucide', 'shopping-cart');
         }
 
+        else if(atividade.tipo ==='cadastro'){
+            icone.setAttribute('data-lucide', 'package');
+        }
+
         else{
             icone.setAttribute('data-lucide', 'package-minus' );
         }
@@ -112,6 +129,10 @@ async function CarregarAtividadesRecentes() {
             tituloAtividade.textContent = 'Venda realizada';
         }
 
+        else if(atividade.tipo === 'cadastro'){
+            tituloAtividade.textContent = 'Produto cadastrado';
+}
+
         else{
 
             tituloAtividade.textContent = 'Saída de estoque';
@@ -125,6 +146,11 @@ async function CarregarAtividadesRecentes() {
             currency: 'BRL'
             });
         }
+
+        else if(atividade.tipo === 'cadastro'){
+            detalhesAtividade.textContent = atividade.produto;
+            }
+
         else {
             detalhesAtividade.textContent = `${atividade.produto} - ${atividade.quantidade} un.`;
         }
