@@ -502,3 +502,28 @@ main > header p {
 .toast.erro {
     background-color: #DC2626;
 }
+
+.acoes-produto button {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 6px;
+    transition: transform 0.2s;
+}
+
+.acoes-produto button:hover {
+    transform: scale(1.15);
+}
+
+.acoes-produto button svg {
+    width: 20px;
+    height: 20px;
+}
+
+.btn-editar {
+    color: #0369A1;
+}
+
+.btn-excluir {
+    color: #DC2626;
+}

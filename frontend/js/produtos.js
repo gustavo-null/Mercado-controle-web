@@ -70,8 +70,76 @@ function ExibirProdutos(produtos){
 
     linhaProduto.appendChild(statusProduto);
 
+    const acoesProduto = document.createElement('td');
+    acoesProduto.classList.add('acoes-produto');
+
+    const btnEditar = document.createElement('button');
+    btnEditar.type = 'button';
+    btnEditar.classList.add('btn-editar');
+    btnEditar.title = 'Editar produto';
+    btnEditar.innerHTML = '<i data-lucide="pencil"></i>';
+
+    const btnExcluir = document.createElement('button');
+    btnExcluir.type = 'button';
+    btnExcluir.classList.add('btn-excluir');
+    btnExcluir.title = 'Excluir produto';
+    btnExcluir.innerHTML = '<i data-lucide="trash-2"></i>';
+
+    btnExcluir.addEventListener('click', function(){
+
+    ExcluirProduto(produto);
 
     });
+
+    acoesProduto.appendChild(btnEditar);
+    acoesProduto.appendChild(btnExcluir);
+
+    linhaProduto.appendChild(acoesProduto);
+
+    });
+
+    lucide.createIcons();
+}
+
+async function ExcluirProduto(produto){
+
+    const confirmar = confirm(
+        `Deseja realmente excluir o produto "${produto.nome}"?`
+    );
+
+    if(!confirmar){
+        return;
+    }
+
+    try{
+
+        const resposta = await fetch(`/produtos/${produto.id_produto}`, {
+
+            method: 'DELETE'
+
+        });
+
+        const mensagem = await resposta.text();
+
+        if(resposta.ok){
+
+            await CarregarProdutos();
+
+            MostrarToast('Produto excluído com sucesso!');
+
+        }
+        else{
+
+            MostrarToast(mensagem, true);
+
+        }
+
+    } catch(error){
+
+        console.error(error);
+        MostrarToast('Erro ao excluir produto!', true);
+
+    }
 }
 
 const btnBuscarProdutos = document.getElementById('btn-buscar-produtos');
