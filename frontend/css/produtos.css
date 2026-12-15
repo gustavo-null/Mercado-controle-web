@@ -476,3 +476,29 @@ main > header p {
 .botoes-modal button[type="submit"]:hover {
     background-color: #DF7720;
 }
+
+.toast {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    padding: 15px 25px;
+    background-color: #16A34A;
+    color: white;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 500;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s, visibility 0.3s;
+    z-index: 2000;
+}
+
+.toast.ativo {
+    opacity: 1;
+    visibility: visible;
+}
+
+.toast.erro {
+    background-color: #DC2626;
+}

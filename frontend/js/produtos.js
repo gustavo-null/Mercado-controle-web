@@ -153,5 +153,84 @@ async function CarregarCategorias(){
     });
 }
 
+let tempoToast;
+
+function MostrarToast(mensagem, erro = false){
+
+    const toast = document.getElementById('toast');
+
+    clearTimeout(tempoToast);
+
+    toast.textContent = mensagem;
+    toast.classList.toggle('erro', erro);
+    toast.classList.add('ativo');
+
+    tempoToast = setTimeout(() => {
+
+        toast.classList.remove('ativo');
+
+    }, 3000);
+}
+
+async function CadastrarProduto(){
+
+    const dadosProduto = {
+        nome: document.getElementById('nome-produto').value.trim(),
+        codigo: document.getElementById('codigo-produto').value.trim(),
+        id_categoria: Number(document.getElementById('categoria-produto').value),
+        preco: Number(document.getElementById('preco-produto').value),
+        quantidade: Number(document.getElementById('quantidade-produto').value),
+        estoque_minimo: Number(document.getElementById('estoque-minimo').value),
+        validade: document.getElementById('validade-produto').value
+    };
+
+    try{
+
+    const resposta = await fetch('/produtos', {
+
+        method: 'POST',
+
+        headers: {
+            'Content-Type': 'application/json'
+        },
+
+        body: JSON.stringify(dadosProduto)
+
+    });
+
+    const mensagem = await resposta.text();
+
+    if(resposta.ok){
+
+        modalCadastro.hidden = true;
+        formCadastroProduto.reset();
+
+        await CarregarProdutos();
+
+        MostrarToast('Produto cadastrado com sucesso!');
+
+        }
+        else{
+
+            MostrarToast(mensagem, true);
+
+        }
+
+    } catch(error){
+
+    console.error(error);
+    MostrarToast('Erro ao cadastrar produto!', true);
+
+    }
+}
+
+formCadastroProduto.addEventListener('submit', function(event){
+
+    event.preventDefault();
+
+    CadastrarProduto();
+
+});
+
 CarregarProdutos();
 CarregarCategorias();
