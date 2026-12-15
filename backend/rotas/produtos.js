@@ -6,8 +6,15 @@ const conexaoBanco = require('../database/conexao');
 roteador.get('/produtos', async (req, res) => {
 
     try{
+
         const conexao = await conexaoBanco();
-        const [resultado] = await conexao.query('SELECT * FROM produto');
+        
+        const [resultado] = await conexao.query(`
+        SELECT produto.*, categoria.nome AS nome_categoria
+        FROM produto
+        LEFT JOIN categoria
+        ON produto.id_categoria = categoria.id_categoria
+    `);
         res.json(resultado)
     }
 

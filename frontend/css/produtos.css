@@ -46,7 +46,7 @@ nav a:hover {
 }
 
 nav a.ativo {
-    background-color: #243653;
+    background-color: #16536d;
     color: #E5E7EB;
 }
 
@@ -301,4 +301,33 @@ main > header p {
     font-size: 18px;
     margin-left: 58px;
     margin-top: 0;
+}
+
+.normal {
+    color: #065F46;
+    font-weight: 600;
+}
+
+.baixo {
+    background-color: #FEF08A;
+    color: #713F12;
+    font-weight: 600;
+}
+
+.falta {
+    background-color: #FECACA;
+    color: #7F1D1D;
+    font-weight: 600;
+}
+
+.vencimento {
+    background-color: #FED7AA;
+    color: #7C2D12;
+    font-weight: 600;
+}
+
+.vencido {
+    background-color: #EF4444;
+    color: #7C2D12;
+    font-weight: 600;
 }
