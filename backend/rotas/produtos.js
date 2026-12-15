@@ -138,6 +138,102 @@ roteador.put('/produtos/:id', async (req, res) =>{
 
 });
 
+roteador.put('/produtos/:id/detalhes', async (req, res) => {
+
+    const id = Number(req.params.id);
+
+    const {
+        nome,
+        codigo,
+        preco,
+        quantidade,
+        estoque_minimo,
+        validade,
+        id_categoria
+    } = req.body;
+
+    if(!Number.isInteger(id) || id <= 0){
+        return res.status(400).send('ID invalido!');
+    }
+
+    if(typeof nome !== 'string' || nome.trim() === ''){
+        return res.status(400).send('Nome invalido!');
+    }
+
+    if(typeof codigo !== 'string' || codigo.trim() === ''){
+        return res.status(400).send('Codigo invalido!');
+    }
+
+    if(!Number.isFinite(preco) || preco < 0){
+        return res.status(400).send('Preco invalido!');
+    }
+
+    if(!Number.isInteger(quantidade) || quantidade < 0){
+        return res.status(400).send('Quantidade invalida!');
+    }
+
+    if(!Number.isInteger(estoque_minimo) || estoque_minimo < 0){
+        return res.status(400).send('Estoque minimo invalido!');
+    }
+
+    if(typeof validade !== 'string' || !validade ||
+        isNaN(new Date(validade).getTime())){
+        return res.status(400).send('Validade invalida!');
+    }
+
+    if(!Number.isInteger(id_categoria) || id_categoria <= 0){
+        return res.status(400).send('Categoria invalida!');
+    }
+
+    try{
+
+        const conexao = await conexaoBanco();
+
+        const [categorias] = await conexao.query(
+            'SELECT id_categoria FROM categoria WHERE id_categoria = ?',
+            [id_categoria]
+        );
+
+        if(categorias.length === 0){
+            return res.status(400).send('Categoria nao encontrada!');
+        }
+
+        const [resultado] = await conexao.query(`
+            UPDATE produto
+            SET nome = ?,
+                codigo = ?,
+                preco = ?,
+                quantidade = ?,
+                estoque_minimo = ?,
+                validade = ?,
+                id_categoria = ?
+            WHERE id_produto = ?
+        `, [
+            nome,
+            codigo,
+            preco,
+            quantidade,
+            estoque_minimo,
+            validade,
+            id_categoria,
+            id
+        ]);
+
+        if(resultado.affectedRows === 0){
+            return res.status(404).send('Produto nao encontrado!');
+        }
+
+        res.status(200).send('Produto atualizado com sucesso!');
+
+    } catch(error){
+
+        console.error(error);
+        res.status(500).send('Erro ao atualizar produto!');
+
+    }
+
+});
+
 roteador.delete('/produtos/:id', async (req, res) =>{
 
     const id = Number(req.params.id);

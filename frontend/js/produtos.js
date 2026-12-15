@@ -1,4 +1,5 @@
 let produtosCadastrados = [];
+let produtoEmEdicao = null;
 
 async function CarregarProdutos(){
 
@@ -79,6 +80,12 @@ function ExibirProdutos(produtos){
     btnEditar.title = 'Editar produto';
     btnEditar.innerHTML = '<i data-lucide="pencil"></i>';
 
+    btnEditar.addEventListener('click', function(){
+
+    EditarProduto(produto);
+
+    });
+
     const btnExcluir = document.createElement('button');
     btnExcluir.type = 'button';
     btnExcluir.classList.add('btn-excluir');
@@ -99,6 +106,30 @@ function ExibirProdutos(produtos){
     });
 
     lucide.createIcons();
+}
+
+function EditarProduto(produto){
+
+    produtoEmEdicao = produto.id_produto;
+
+    document.getElementById('nome-produto').value = produto.nome;
+    document.getElementById('codigo-produto').value = produto.codigo;
+    document.getElementById('categoria-produto').value = produto.id_categoria;
+    document.getElementById('preco-produto').value = produto.preco;
+    document.getElementById('quantidade-produto').value = produto.quantidade;
+    document.getElementById('estoque-minimo').value = produto.estoque_minimo;
+
+    document.getElementById('validade-produto').value =
+        produto.validade ? produto.validade.slice(0, 10) : '';
+    document.getElementById('titulo-modal-cadastro').innerHTML =
+    '<i data-lucide="pencil"></i> Editar Produto';
+
+    document.getElementById('btn-salvar-produto').textContent =
+    'Salvar alterações';
+
+    lucide.createIcons();
+
+    modalCadastro.hidden = false;
 }
 
 async function ExcluirProduto(produto){
@@ -186,6 +217,18 @@ const formCadastroProduto = document.getElementById('form-cadastro-produto');
 
 btnCadastrarProdutos.addEventListener('click', function(){
 
+    produtoEmEdicao = null;
+
+    formCadastroProduto.reset();
+
+    document.getElementById('titulo-modal-cadastro').innerHTML =
+        '<i data-lucide="package-plus"></i> Cadastrar Produto';
+
+    document.getElementById('btn-salvar-produto').textContent =
+        'Cadastrar';
+
+    lucide.createIcons();
+
     modalCadastro.hidden = false;
 
     document.getElementById('nome-produto').focus();
@@ -254,9 +297,17 @@ async function CadastrarProduto(){
 
     try{
 
-    const resposta = await fetch('/produtos', {
+    const editando = produtoEmEdicao !== null;
 
-        method: 'POST',
+    const url = editando
+        ? `/produtos/${produtoEmEdicao}/detalhes`
+        : '/produtos';
+
+    const metodo = editando ? 'PUT' : 'POST';
+
+    const resposta = await fetch(url, {
+
+        method: metodo,
 
         headers: {
             'Content-Type': 'application/json'
@@ -275,7 +326,12 @@ async function CadastrarProduto(){
 
         await CarregarProdutos();
 
-        MostrarToast('Produto cadastrado com sucesso!');
+        MostrarToast(editando
+        ? 'Produto atualizado com sucesso!'
+        : 'Produto cadastrado com sucesso!'
+        );
+
+        produtoEmEdicao = null;
 
         }
         else{
@@ -287,7 +343,7 @@ async function CadastrarProduto(){
     } catch(error){
 
     console.error(error);
-    MostrarToast('Erro ao cadastrar produto!', true);
+    MostrarToast('Erro ao salvar produto!', true);
 
     }
 }
