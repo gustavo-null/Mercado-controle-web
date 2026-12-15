@@ -1,15 +1,15 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Produtos | Mercado&Controle</title>
 
     <link rel="stylesheet" href="css/produtos.css">
-    
-<script src="https://unpkg.com/lucide@latest"></script>
 
+    <script src="https://unpkg.com/lucide@latest"></script>
 </head>
+
 <body>
 
     <div class="layout-principal">
@@ -58,6 +58,7 @@
         </nav>
 
         <main>
+
             <a href="vendas.html" class="botao-avancar">
                 <i data-lucide="arrow-right"></i>
             </a>
@@ -67,45 +68,61 @@
                     <i data-lucide="package"></i>
                     Produtos
                 </h1>
+
                 <p>Controle e gerencie seus produtos</p>
             </header>
 
-<div class="conteudo">
-    
-        <div class="botoes-produtos">
+            <div class="conteudo">
 
-    <button type="button">
-        <i data-lucide="circle-plus"></i>
-        Cadastrar Produtos
-    </button>
+                <div class="botoes-produtos">
 
-    <button type="button">
-        <i data-lucide="search"></i>
-        Buscar Produtos
-    </button>
+                    <button type="button">
+                        <i data-lucide="circle-plus"></i>
+                        Cadastrar Produtos
+                    </button>
 
-</div>
+                    <button type="button" id="btn-buscar-produtos">
+                        <i data-lucide="search"></i>
+                        Buscar Produtos
+                    </button>
 
-<div class="tabela-container">
+                </div>
 
-        <table>
-            <thead>
-                <tr>
-                    <th>Nome</th>
-                    <th>Código</th>
-                    <th>Categoria</th>
-                    <th>Quantidade</th>
-                    <th>Status</th>
-                </tr>
-            </thead>
-            
-<tbody id="lista-produtos">
-</tbody>
+                <div id="campo-busca-produtos" class="campo-busca-produtos" hidden>
 
-        </table>
-</div>
-        </div>
+                    <input type="text" id="pesquisa-produto"
+                        placeholder="Pesquisar produto por nome ou código...">
+
+                    <button type="button" id="btn-pesquisar" aria-label="Pesquisar produto">
+                        <i data-lucide="search"></i>
+                    </button>
+
+                </div>
+
+                <div class="tabela-container">
+
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Nome</th>
+                                <th>Código</th>
+                                <th>Categoria</th>
+                                <th>Quantidade</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="lista-produtos">
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
         </main>
+
     </div>
 
     <script>

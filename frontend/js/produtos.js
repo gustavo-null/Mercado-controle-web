@@ -1,9 +1,16 @@
+let produtosCadastrados = [];
+
 async function CarregarProdutos(){
 
     const resposta = await fetch('/produtos');
     const produtos = await resposta.json();
 
-    console.log(produtos);
+    produtosCadastrados = produtos;
+
+    ExibirProdutos(produtosCadastrados);
+}
+
+function ExibirProdutos(produtos){
 
     const listaProdutos = document.getElementById('lista-produtos');
     listaProdutos.innerHTML = '';
@@ -66,5 +73,42 @@ async function CarregarProdutos(){
 
     });
 }
+
+const btnBuscarProdutos = document.getElementById('btn-buscar-produtos');
+const campoBusca = document.getElementById('campo-busca-produtos');
+const inputPesquisa = document.getElementById('pesquisa-produto');
+
+btnBuscarProdutos.addEventListener('click', function(){
+
+    campoBusca.hidden = !campoBusca.hidden;
+
+    if(!campoBusca.hidden){
+    inputPesquisa.focus();
+    }
+    else{
+        inputPesquisa.value = '';
+        ExibirProdutos(produtosCadastrados);
+    }
+
+});
+
+function BuscarProdutos(){
+
+    const pesquisa = inputPesquisa.value.toLowerCase().trim();
+
+    const produtosFiltrados = produtosCadastrados.filter(produto => 
+        produto.nome.toLowerCase().includes(pesquisa) ||
+        produto.codigo.toLowerCase().includes(pesquisa)
+    );
+
+    ExibirProdutos(produtosFiltrados);
+}
+
+inputPesquisa.addEventListener('input', BuscarProdutos);
+
+const btnPesquisar = document.getElementById('btn-pesquisar');
+
+btnPesquisar.addEventListener('click', BuscarProdutos);
+
 
 CarregarProdutos();

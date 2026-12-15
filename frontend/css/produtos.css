@@ -331,3 +331,43 @@ main > header p {
     color: #7C2D12;
     font-weight: 600;
 }
+
+.campo-busca-produtos {
+    display: flex;
+    align-items: center;
+    width: 85%;
+    margin-left: 30px;
+    margin-bottom: 25px;
+    padding: 6px 10px;
+    gap: 10px;
+    background-color: #CBD5E1;
+    border-radius: 25px;
+    border: 2px solid #0B263A;
+    box-sizing: border-box;
+}
+
+.campo-busca-produtos[hidden] {
+    display: none;
+}
+
+#pesquisa-produto {
+    flex: 1;
+    padding: 12px;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: #1E293B;
+    font-family: inherit;
+    font-size: 14px;
+}
+
+#btn-pesquisar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    border: none;
+    padding: 8px;
+    color: #0B263A;
+    cursor: pointer;
+}
