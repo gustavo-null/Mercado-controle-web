@@ -8,6 +8,7 @@ const rotasEstoque = require('./rotas/estoque');
 const rotasUsuarios = require('./rotas/usuarios');
 const rotasVendas = require('./rotas/vendas');
 const rotasMovimentacao = require('./rotas/movimentacoes');
+const rotasCategorias = require('./rotas/categoria');
 
 async function iniciarBanco(){
 
@@ -71,5 +72,6 @@ app.use(rotasEstoque);
 app.use(rotasUsuarios);
 app.use(rotasVendas);
 app.use(rotasMovimentacao);
+app.use(rotasCategorias);
 
 iniciarBanco();

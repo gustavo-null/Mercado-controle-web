@@ -111,4 +111,47 @@ const btnPesquisar = document.getElementById('btn-pesquisar');
 btnPesquisar.addEventListener('click', BuscarProdutos);
 
 
+const btnCadastrarProdutos = document.getElementById('btn-cadastrar-produtos');
+const modalCadastro = document.getElementById('modal-cadastro');
+const btnCancelarCadastro = document.getElementById('btn-cancelar-cadastro');
+const formCadastroProduto = document.getElementById('form-cadastro-produto');
+
+btnCadastrarProdutos.addEventListener('click', function(){
+
+    modalCadastro.hidden = false;
+
+    document.getElementById('nome-produto').focus();
+
+});
+
+btnCancelarCadastro.addEventListener('click', function(){
+
+    modalCadastro.hidden = true;
+
+    formCadastroProduto.reset();
+
+});
+
+async function CarregarCategorias(){
+
+    const resposta = await fetch('/categorias');
+    const categorias = await resposta.json();
+
+    const selectCategoria = document.getElementById('categoria-produto');
+
+    selectCategoria.innerHTML = '<option value="">Selecione uma categoria</option>';
+
+    categorias.forEach(categoria => {
+
+        const opcao = document.createElement('option');
+
+        opcao.value = categoria.id_categoria;
+        opcao.textContent = categoria.nome;
+
+        selectCategoria.appendChild(opcao);
+
+    });
+}
+
 CarregarProdutos();
+CarregarCategorias();

@@ -371,3 +371,108 @@ main > header p {
     color: #0B263A;
     cursor: pointer;
 }
+
+.modal-cadastro {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.6);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+
+.modal-cadastro[hidden] {
+    display: none;
+}
+
+.conteudo-modal-cadastro {
+    background-color: #BDDCF5;
+    color: #0B263A;
+    width: 90%;
+    max-width: 500px;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 25px;
+    border-radius: 16px;
+    box-sizing: border-box;
+}
+
+.conteudo-modal-cadastro h2 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0 0 25px;
+    font-size: 24px;
+}
+
+.campo-formulario {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 15px;
+    flex: 1;
+    min-width: 0;
+}
+
+.campo-formulario label {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.campo-formulario input,
+.campo-formulario select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #64748B;
+    border-radius: 8px;
+    background-color: #FFFFFF;
+    color: #0B263A;
+    font-family: inherit;
+    font-size: 14px;
+    box-sizing: border-box;
+}
+
+.campo-formulario input:focus,
+.campo-formulario select:focus {
+    outline: 2px solid #0284C7;
+}
+
+.campos-linha {
+    display: flex;
+    gap: 15px;
+}
+
+.botoes-modal {
+    display: flex;
+    gap: 15px;
+    margin-top: 15px;
+}
+
+.botoes-modal button {
+    flex: 1;
+    padding: 12px;
+    border: none;
+    border-radius: 10px;
+    color: white;
+    font-family: inherit;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+#btn-cancelar-cadastro {
+    background-color: #64748B;
+}
+
+#btn-cancelar-cadastro:hover {
+    background-color: #475569;
+}
+
+.botoes-modal button[type="submit"] {
+    background-color: #F58B2F;
+}
+
+.botoes-modal button[type="submit"]:hover {
+    background-color: #DF7720;
+}
