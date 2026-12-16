@@ -215,4 +215,6 @@ body{
 
 .btn-menu.ativo {
     background-color: #16536d;
+    font-weight: 600;
+    box-shadow: inset 4px 0 0 #f28c28;
 }
