@@ -292,7 +292,8 @@ async function CadastrarProduto(){
         preco: Number(document.getElementById('preco-produto').value),
         quantidade: Number(document.getElementById('quantidade-produto').value),
         estoque_minimo: Number(document.getElementById('estoque-minimo').value),
-        validade: document.getElementById('validade-produto').value
+        validade: document.getElementById('validade-produto').value,
+        id_usuario: Number(sessionStorage.getItem('id_usuario'))
     };
 
     try{

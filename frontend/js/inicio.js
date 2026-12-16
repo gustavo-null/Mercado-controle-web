@@ -97,7 +97,7 @@ async function CarregarAtividadesRecentes() {
         iconeAtividade.classList.add('icone-atividades');
         const icone = document.createElement('i');
 
-        if(atividade.tipo === 'entrada'){
+        if(atividade.tipo.toLowerCase() === 'entrada'){
             icone.setAttribute('data-lucide', 'package-plus');
         }
 
@@ -120,7 +120,7 @@ async function CarregarAtividadesRecentes() {
         descricaoAtividade.classList.add('descricao-atividade');
         const tituloAtividade = document.createElement('p');
 
-        if(atividade.tipo === 'entrada'){
+        if(atividade.tipo.toLowerCase() === 'entrada'){
 
             tituloAtividade.textContent = 'Entrada de estoque';
         }
